@@ -37,7 +37,7 @@ export const AchievementsGallery = () => {
   };
 
   return (
-    <section className="border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
+    <section id="achievements-gallery" className="border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-16">
 
         {/* Filter Tabs */}
