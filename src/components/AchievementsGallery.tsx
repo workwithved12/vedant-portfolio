@@ -1,24 +1,43 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ArrowUpRight, Maximize2 } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { ImageLightbox } from './ImageLightbox';
 import type { LightboxImage } from './ImageLightbox';
 import type { GalleryMedia } from '../data/portfolioData';
 
-type FilterKey = 'ALL' | 'ACHIEVEMENTS' | 'CERTIFICATIONS' | 'EVENTS' | 'SPEAKING';
+type FilterKey = 'ALL' | 'HACKATHONS' | 'CERTIFICATIONS' | 'EVENTS' | 'SPEAKING';
 
-const FILTERS: FilterKey[] = ['ALL', 'ACHIEVEMENTS', 'CERTIFICATIONS', 'EVENTS', 'SPEAKING'];
+const FILTERS: { key: FilterKey; label: string }[] = [
+  { key: 'ALL', label: 'All' },
+  { key: 'HACKATHONS', label: 'Hackathons' },
+  { key: 'CERTIFICATIONS', label: 'Certifications' },
+  { key: 'EVENTS', label: 'Tech Events' },
+  { key: 'SPEAKING', label: 'Speaking' },
+];
 
 const categoryMap: Record<string, FilterKey> = {
-  'Hackathons & Competitions': 'ACHIEVEMENTS',
-  'Certifications': 'CERTIFICATIONS',
+  'Hackathons & Competitions': 'HACKATHONS',
+  Certifications: 'CERTIFICATIONS',
   'Tech Events & Summits': 'EVENTS',
   'Speaking & Recognition': 'SPEAKING',
-  'Leadership & Community': 'ACHIEVEMENTS',
 };
 
-function mediaToLightbox(media: GalleryMedia[]): LightboxImage[] {
-  return media.map(m => ({ url: m.url, caption: m.caption, alt: m.alt, isCertificate: m.isCertificate }));
+function mediaToLightbox(
+  media: GalleryMedia[],
+  category: string,
+  date: string,
+  organization: string
+): LightboxImage[] {
+  return media.map((m) => ({
+    url: m.url,
+    caption: m.caption,
+    alt: m.alt,
+    category,
+    date,
+    organization,
+    isCertificate: m.isCertificate,
+  }));
 }
 
 export const AchievementsGallery = () => {
@@ -27,142 +46,272 @@ export const AchievementsGallery = () => {
   const [lightboxImages, setLightboxImages] = useState<LightboxImage[] | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const filtered = activeFilter === 'ALL'
-    ? achievementsAndExperiences
-    : achievementsAndExperiences.filter(a => categoryMap[a.category] === activeFilter);
+  // Showcase only entries backed by verified local photographs (SUNHACKS 2025 lives in Leadership #ecosystem)
+  const photoBackedItems = achievementsAndExperiences.filter(
+    (item) => item.id !== 'sunhacks-2025-leadership'
+  );
 
-  const openLightbox = (media: GalleryMedia[], index: number) => {
-    setLightboxImages(mediaToLightbox(media));
+  const filtered =
+    activeFilter === 'ALL'
+      ? photoBackedItems
+      : photoBackedItems.filter((a) => categoryMap[a.category] === activeFilter);
+
+  const openLightbox = (
+    media: GalleryMedia[],
+    index: number,
+    category: string,
+    date: string,
+    organization: string
+  ) => {
+    setLightboxImages(mediaToLightbox(media, category, date, organization));
     setLightboxIndex(index);
   };
 
   return (
-    <section id="achievements-gallery" className="border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 py-16">
-
-        {/* Filter Tabs */}
-        <div className="flex flex-wrap gap-2 mb-12">
-          {FILTERS.map(f => (
-            <button
-              key={f}
-              onClick={() => setActiveFilter(f)}
-              className={`px-4 py-2 text-xs font-mono tracking-[0.15em] uppercase border transition-colors ${
-                activeFilter === f
-                  ? 'bg-[#0A0A0A] dark:bg-white text-white dark:text-[#0A0A0A] border-[#0A0A0A] dark:border-white'
-                  : 'border-[#E8E8E8] dark:border-[#1E1E1E] text-[#6B6B6B] dark:text-[#9A9A9A] hover:border-[#1A4BFF] hover:text-[#1A4BFF]'
-              }`}
-            >
-              {f}
-            </button>
-          ))}
-          <span className="ml-auto font-mono text-xs text-[#9A9A9A] self-center">{filtered.length} items</span>
+    <section
+      id="achievements-gallery"
+      className="bg-[#0B0B0D] text-white pb-24 md:pb-36 border-b border-white/10"
+    >
+      <div className="max-w-[1360px] mx-auto px-6 md:px-12">
+        {/* Minimal Editorial Filter Bar */}
+        <div className="flex flex-wrap items-center gap-6 md:gap-8 pt-6 pb-12 mb-16 border-b border-white/10">
+          {FILTERS.map((f) => {
+            const isActive = activeFilter === f.key;
+            return (
+              <button
+                key={f.key}
+                onClick={() => setActiveFilter(f.key)}
+                className={`relative pb-2 text-sm font-medium tracking-wide transition-colors ${
+                  isActive
+                    ? 'text-white'
+                    : 'text-neutral-500 hover:text-neutral-200'
+                }`}
+              >
+                {f.label}
+                {isActive && (
+                  <motion.span
+                    layoutId="achievements-tab-underline"
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#3B82F6]"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
 
-        {/* Cards Grid */}
+        {/* Alternating Large Editorial Showcases */}
         <AnimatePresence mode="wait">
           <motion.div
             key={activeFilter}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-px bg-[#E8E8E8] dark:bg-[#1E1E1E] border border-[#E8E8E8] dark:border-[#1E1E1E]"
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.35 }}
+            className="space-y-28 md:space-y-36"
           >
-            {filtered.map((item, idx) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                className="bg-white dark:bg-[#0A0A0A] p-7 flex flex-col justify-between min-h-[280px]"
-              >
-                {/* Card header */}
-                <div>
-                  <div className="flex items-start justify-between gap-3 mb-4">
-                    <div>
-                      <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#1A4BFF] mb-2">
-                        {String(idx + 1).padStart(2, '0')} — {item.category}
+            {filtered.map((item, idx) => {
+              const imageOnLeft = idx % 2 === 0;
+              const leadPhoto = item.media[0];
+              const galleryPhotos = item.media.slice(1);
+
+              return (
+                <motion.article
+                  key={item.id}
+                  initial={{ opacity: 0, y: 28 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-80px' }}
+                  transition={{ duration: 0.6, ease: 'easeOut' }}
+                  className="space-y-8 md:space-y-10"
+                >
+                  {/* Primary Alternating Feature: Large Image + Editorial Details */}
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                    {/* Lead Photograph */}
+                    {leadPhoto && (
+                      <div
+                        className={`lg:col-span-7 ${
+                          imageOnLeft ? 'lg:order-1' : 'lg:order-2'
+                        }`}
+                      >
+                        <button
+                          type="button"
+                          onClick={() =>
+                            openLightbox(
+                              item.media,
+                              0,
+                              item.category,
+                              item.date,
+                              item.organization
+                            )
+                          }
+                          className="group relative block w-full overflow-hidden rounded-xl bg-[#141519] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                        >
+                          <div className="aspect-[16/10] w-full overflow-hidden">
+                            <img
+                              src={leadPhoto.url}
+                              alt={leadPhoto.alt}
+                              loading="lazy"
+                              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                            />
+                          </div>
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <div className="absolute bottom-4 right-4 flex items-center gap-2 rounded-full bg-black/70 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium text-white opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            <Maximize2 size={13} className="text-[#3B82F6]" />
+                            <span>Expand</span>
+                          </div>
+                        </button>
+                        <p className="mt-3 text-xs text-neutral-500">
+                          {leadPhoto.caption}
+                        </p>
                       </div>
-                      <h3 className="text-lg font-black tracking-tight text-[#0A0A0A] dark:text-white leading-tight">
+                    )}
+
+                    {/* Editorial Details */}
+                    <div
+                      className={`lg:col-span-5 ${
+                        imageOnLeft ? 'lg:order-2' : 'lg:order-1'
+                      }`}
+                    >
+                      <div className="text-xs font-mono uppercase tracking-[0.2em] text-[#3B82F6] mb-3">
+                        {item.category} · {item.date}
+                      </div>
+
+                      <h3 className="text-3xl sm:text-4xl font-bold tracking-tight text-white leading-[1.12] mb-4">
                         {item.title}
                       </h3>
-                    </div>
-                    <span className="font-mono text-[10px] text-[#9A9A9A] shrink-0">{item.date}</span>
-                  </div>
 
-                  <div className="font-mono text-xs text-[#1A4BFF] mb-3">{item.subtitle}</div>
-                  <p className="text-xs text-[#6B6B6B] dark:text-[#9A9A9A] leading-relaxed mb-4">{item.description}</p>
+                      <p className="text-sm font-medium text-neutral-300 mb-4">
+                        {item.subtitle}
+                      </p>
 
-                  {/* Certificate details */}
-                  {item.certificateDetails && (
-                    <div className="border border-[#E8E8E8] dark:border-[#1E1E1E] p-3 mb-4">
-                      <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#9A9A9A] mb-2">Certificate Details</div>
-                      <div className="grid grid-cols-2 gap-1 text-xs">
-                        <span className="text-[#9A9A9A]">Issuer</span>
-                        <span className="font-medium text-[#0A0A0A] dark:text-white text-right">{item.certificateDetails.issuer}</span>
-                        <span className="text-[#9A9A9A]">Date</span>
-                        <span className="font-medium text-[#0A0A0A] dark:text-white text-right">{item.certificateDetails.completionDate}</span>
-                        {item.certificateDetails.certificateId && (
-                          <>
-                            <span className="text-[#9A9A9A]">Code</span>
-                            <span className="font-mono font-medium text-[#1A4BFF] text-right">{item.certificateDetails.certificateId}</span>
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  )}
+                      <p className="text-sm sm:text-base text-neutral-400 leading-relaxed mb-7">
+                        {item.description}
+                      </p>
 
-                  {/* Highlights */}
-                  {item.keyHighlights.length > 0 && (
-                    <div className="flex flex-col gap-1.5 mb-4">
-                      {item.keyHighlights.slice(0, 3).map((h, i) => (
-                        <div key={i} className="flex items-center gap-2 text-xs text-[#6B6B6B] dark:text-[#9A9A9A]">
-                          <span className="w-1 h-1 bg-[#1A4BFF] shrink-0" />
-                          {h}
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-
-                {/* Photos */}
-                {item.media.length > 0 && (
-                  <div>
-                    <div className="font-mono text-[9px] tracking-[0.2em] uppercase text-[#9A9A9A] mb-2">
-                      {item.media.length} Photo{item.media.length > 1 ? 's' : ''}
-                    </div>
-                    <div className="flex gap-1.5 flex-wrap">
-                      {item.media.slice(0, 4).map((m, mi) => (
-                        <button
-                          key={m.id}
-                          onClick={() => openLightbox(item.media, mi)}
-                          className="relative overflow-hidden border border-[#E8E8E8] dark:border-[#1E1E1E] hover:border-[#1A4BFF] dark:hover:border-[#1A4BFF] transition-colors group"
-                        >
-                          <img
-                            src={m.url}
-                            alt={m.alt}
-                            className="w-16 h-12 object-cover grayscale group-hover:grayscale-0 transition-all duration-300"
-                          />
-                          {mi === 3 && item.media.length > 4 && (
-                            <div className="absolute inset-0 bg-[#0A0A0A]/70 flex items-center justify-center">
-                              <span className="text-white font-mono text-xs">+{item.media.length - 4}</span>
+                      {/* Clean Certificate Metadata (no cluttered boxes) */}
+                      {item.certificateDetails && (
+                        <dl className="grid grid-cols-2 gap-x-6 gap-y-3 pt-6 mb-7 border-t border-white/10 text-xs">
+                          <div>
+                            <dt className="text-neutral-500 mb-0.5">Issuer</dt>
+                            <dd className="text-neutral-200 font-medium">
+                              {item.certificateDetails.issuer}
+                            </dd>
+                          </div>
+                          <div>
+                            <dt className="text-neutral-500 mb-0.5">Date</dt>
+                            <dd className="text-neutral-200 font-medium">
+                              {item.certificateDetails.completionDate}
+                            </dd>
+                          </div>
+                          {item.certificateDetails.poweredBy && (
+                            <div>
+                              <dt className="text-neutral-500 mb-0.5">Powered By</dt>
+                              <dd className="text-neutral-200 font-medium">
+                                {item.certificateDetails.poweredBy}
+                              </dd>
                             </div>
                           )}
+                          {item.certificateDetails.certificateId && (
+                            <div>
+                              <dt className="text-neutral-500 mb-0.5">
+                                Certificate Code
+                              </dt>
+                              <dd className="font-mono text-[#3B82F6] font-medium">
+                                {item.certificateDetails.certificateId}
+                              </dd>
+                            </div>
+                          )}
+                        </dl>
+                      )}
+
+                      {/* Key Highlights — Clean Typographic List */}
+                      {item.keyHighlights.length > 0 && (
+                        <ul className="space-y-2 pt-5 border-t border-white/10 text-xs sm:text-sm text-neutral-300">
+                          {item.keyHighlights.slice(0, 3).map((highlight, hi) => (
+                            <li key={hi} className="flex items-start gap-3">
+                              <span className="mt-2 w-1.5 h-[1px] bg-[#3B82F6] shrink-0" />
+                              <span>{highlight}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Secondary Large Photo Gallery Grid (2–3 large photos) */}
+                  {galleryPhotos.length > 0 && (
+                    <div
+                      className={`grid gap-6 ${
+                        galleryPhotos.length === 1
+                          ? 'grid-cols-1 md:grid-cols-2'
+                          : galleryPhotos.length === 2
+                          ? 'grid-cols-1 md:grid-cols-2'
+                          : 'grid-cols-1 md:grid-cols-3'
+                      }`}
+                    >
+                      {galleryPhotos.map((photo, pi) => (
+                        <button
+                          key={photo.id}
+                          type="button"
+                          onClick={() =>
+                            openLightbox(
+                              item.media,
+                              pi + 1,
+                              item.category,
+                              item.date,
+                              item.organization
+                            )
+                          }
+                          className="group relative block w-full overflow-hidden rounded-xl bg-[#141519] text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]"
+                        >
+                          <div className="aspect-[16/10] w-full overflow-hidden">
+                            <img
+                              src={photo.url}
+                              alt={photo.alt}
+                              loading="lazy"
+                              className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                            />
+                          </div>
+                          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-3 opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+                            <span className="text-xs font-medium text-white truncate">
+                              {photo.caption}
+                            </span>
+                            <Maximize2
+                              size={14}
+                              className="text-[#3B82F6] shrink-0"
+                            />
+                          </div>
                         </button>
                       ))}
                     </div>
-                  </div>
-                )}
-              </motion.div>
-            ))}
+                  )}
+                </motion.article>
+              );
+            })}
           </motion.div>
         </AnimatePresence>
 
-        {filtered.length === 0 && (
-          <div className="text-center py-24 font-mono text-sm text-[#9A9A9A]">No items in this category.</div>
-        )}
+        {/* Subtle Pointer to Leadership Role (SUNHACKS 2025) */}
+        <div className="mt-24 pt-10 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-neutral-500 mb-1">
+              Leadership &amp; Community Roles
+            </p>
+            <p className="text-sm text-neutral-300">
+              SUNHACKS 2025 (Core Team Member — Tech Lead) &amp; Team Nest are detailed in the Leadership section below.
+            </p>
+          </div>
+          <a
+            href="#ecosystem"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#3B82F6] hover:text-white transition-colors shrink-0"
+          >
+            <span>View Leadership</span>
+            <ArrowUpRight size={16} />
+          </a>
+        </div>
       </div>
 
+      {/* Full-Screen Lightbox */}
       {lightboxImages && (
         <ImageLightbox
           images={lightboxImages}
