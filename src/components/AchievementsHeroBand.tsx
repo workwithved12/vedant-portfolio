@@ -48,32 +48,38 @@ export function AchievementsHeroBand() {
   return (
     <section
       id="achievements"
-      className="bg-[#0A0A0A] text-white pt-16 md:pt-24 overflow-hidden border-b border-white/15"
+      className="bg-white dark:bg-[#0A0A0A] border-b border-[#E8E8E8] dark:border-[#1E1E1E] overflow-hidden"
     >
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-        <div className="border-t border-white/20 pt-3 pb-10 flex flex-wrap justify-between items-center gap-4">
-          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#4D7CFF]">
-            04 · Achievements · Certifications · Events
-          </span>
-          <span className="font-mono text-xs text-white/50">
+        {/* Swiss Section Header */}
+        <div className="flex items-baseline justify-between gap-6 py-12 border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
+          <div className="flex items-baseline gap-6">
+            <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0F4CFF] font-bold">
+              04
+            </span>
+            <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-black tracking-tight text-[#0A0A0A] dark:text-white uppercase leading-none">
+              Achievements
+            </h2>
+          </div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#9A9A9A] hidden sm:block">
             Scroll or Drag Wheel ↓
           </span>
         </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 18 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pb-8"
+          transition={{ duration: 0.5 }}
+          className="grid grid-cols-1 md:grid-cols-12 gap-6 items-end py-10"
         >
-          <div className="md:col-span-8">
-            <h2 className="font-display text-[clamp(3rem,8vw,7rem)] leading-[0.88] uppercase tracking-tight text-white">
+          <div className="md:col-span-7">
+            <div className="text-[clamp(2.5rem,6vw,4.5rem)] font-black leading-[0.9] tracking-tight text-[#0A0A0A] dark:text-white uppercase">
               PROOF OF <span className="text-[#0F4CFF]">WORK</span>
-            </h2>
+            </div>
           </div>
-          <div className="md:col-span-4">
-            <p className="text-xs md:text-sm text-white/65 leading-relaxed">
+          <div className="md:col-span-5">
+            <p className="text-xs md:text-sm text-[#6B6B6B] dark:text-[#9A9A9A] leading-relaxed">
               Scroll inside the wheel or click any index item on the right to rotate through official certificates, hackathon sprints, and stage presentations.
             </p>
           </div>
@@ -81,7 +87,7 @@ export function AchievementsHeroBand() {
       </div>
 
       {/* Interactive 3D Scroll WorksWheel */}
-      <div className="w-full h-[520px] md:h-[640px] border-t border-white/10">
+      <div className="w-full h-[500px] md:h-[600px] border-t border-[#E8E8E8] dark:border-[#1E1E1E]">
         <WorksWheel items={WHEEL_ITEMS} label="Proof '26" action="Inspect" />
       </div>
     </section>

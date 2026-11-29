@@ -7,8 +7,8 @@ export const Footer = () => {
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
         <div className="flex flex-col md:flex-row md:items-center justify-between py-12 border-b border-white/10 gap-6">
           <div>
-            <div className="font-display text-3xl tracking-tight uppercase mb-1">
-              {PORTFOLIO_DATA.personal.fullName}
+            <div className="font-black text-2xl tracking-tight uppercase mb-1">
+              {PORTFOLIO_DATA.personal.displayName}
             </div>
             <div className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/50">
               {PORTFOLIO_DATA.personal.primaryIdentity}
@@ -25,7 +25,7 @@ export const Footer = () => {
               <a
                 key={l.label}
                 href={l.href}
-                className="text-xs font-mono uppercase tracking-wider text-white/60 hover:text-white transition-colors"
+                className="text-xs font-mono uppercase tracking-wider text-white/60 hover:text-[#4D7CFF] transition-colors"
               >
                 {l.label}
               </a>

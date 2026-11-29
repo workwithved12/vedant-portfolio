@@ -27,40 +27,39 @@ export const Navbar = ({ darkMode, setDarkMode }: NavbarProps) => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${
+      className={`fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-[#0A0A0A]/95 backdrop-blur-sm transition-colors duration-200 ${
         scrolled
-          ? 'bg-[#060B18]/95 backdrop-blur-md border-b border-white/10'
-          : 'bg-transparent'
+          ? 'border-b border-[#0A0A0A]/15 dark:border-white/15'
+          : 'border-b border-[#E8E8E8] dark:border-[#1E1E1E]'
       }`}
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12 h-16 flex items-center justify-between">
-        {/* Brand Badge */}
-        <a href="#" className="flex items-center gap-3 group">
-          <span className="w-7 h-7 rounded-full bg-[#0F4CFF] text-white font-mono text-[10px] font-bold flex items-center justify-center tracking-wider">
-            VL
-          </span>
-          <span className="font-mono text-xs tracking-[0.18em] text-white/80 group-hover:text-white transition-colors uppercase">
-            {PORTFOLIO_DATA.personal.displayName}
-          </span>
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12 h-14 flex items-center justify-between">
+        {/* Swiss Brand Mark */}
+        <a
+          href="#"
+          className="flex items-center gap-3 font-bold text-xs tracking-[0.2em] text-[#0A0A0A] dark:text-white uppercase"
+        >
+          <span className="w-3 h-3 bg-[#0F4CFF] inline-block" />
+          <span>{PORTFOLIO_DATA.personal.displayName}</span>
         </a>
 
-        {/* Desktop Nav */}
-        <nav className="hidden md:flex items-center gap-7 text-[12px] font-mono tracking-[0.12em] uppercase text-white/70">
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center gap-7 text-[12px] font-mono uppercase tracking-[0.14em] text-[#6B6B6B] dark:text-[#9A9A9A]">
           {navLinks.map((link) => (
             <a
               key={link.name}
               href={link.href}
-              className="hover:text-white transition-colors"
+              className="hover:text-[#0F4CFF] dark:hover:text-[#4D7CFF] transition-colors"
             >
               {link.name}
             </a>
           ))}
-          <div className="flex items-center gap-4 pl-6 border-l border-white/15">
+          <div className="flex items-center gap-4 pl-6 border-l border-[#E8E8E8] dark:border-[#1E1E1E]">
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#4D7CFF] transition-colors"
+              className="hover:text-[#0F4CFF] transition-colors"
             >
               GitHub ↗
             </a>
@@ -68,32 +67,32 @@ export const Navbar = ({ darkMode, setDarkMode }: NavbarProps) => {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-[#4D7CFF] transition-colors"
+              className="hover:text-[#0F4CFF] transition-colors"
             >
               LinkedIn ↗
             </a>
             <button
               onClick={() => setDarkMode((p) => !p)}
               aria-label="Toggle theme"
-              className="p-1.5 text-white/70 hover:text-white transition-colors"
+              className="p-1.5 text-[#6B6B6B] dark:text-[#9A9A9A] hover:text-[#0F4CFF] transition-colors"
             >
               {darkMode ? <Sun size={15} /> : <Moon size={15} />}
             </button>
           </div>
         </nav>
 
-        {/* Mobile Controls */}
+        {/* Mobile */}
         <div className="flex items-center gap-3 md:hidden">
           <button
             onClick={() => setDarkMode((p) => !p)}
             aria-label="Toggle theme"
-            className="p-1.5 text-white/80"
+            className="p-1.5 text-[#6B6B6B] dark:text-[#9A9A9A]"
           >
             {darkMode ? <Sun size={16} /> : <Moon size={16} />}
           </button>
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="text-white text-xs font-mono tracking-widest uppercase border border-white/20 px-3 py-1.5"
+            className="text-[#0A0A0A] dark:text-white text-xs font-mono tracking-widest uppercase border border-[#E8E8E8] dark:border-[#1E1E1E] px-3 py-1"
           >
             {mobileOpen ? 'Close' : 'Menu'}
           </button>
@@ -102,14 +101,14 @@ export const Navbar = ({ darkMode, setDarkMode }: NavbarProps) => {
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="md:hidden bg-[#060B18] border-t border-white/10 px-6 py-6">
+        <div className="md:hidden bg-white dark:bg-[#0A0A0A] border-t border-[#E8E8E8] dark:border-[#1E1E1E] px-6 py-6">
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => setMobileOpen(false)}
-                className="text-sm font-mono uppercase tracking-wider text-white border-b border-white/10 pb-3"
+                className="text-sm font-mono uppercase tracking-wider text-[#0A0A0A] dark:text-white border-b border-[#E8E8E8] dark:border-[#1E1E1E] pb-3"
               >
                 {link.name}
               </a>
@@ -119,7 +118,7 @@ export const Navbar = ({ darkMode, setDarkMode }: NavbarProps) => {
                 href={GITHUB_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-[#4D7CFF] uppercase"
+                className="text-xs font-mono uppercase text-[#0F4CFF]"
               >
                 GitHub ↗
               </a>
@@ -127,7 +126,7 @@ export const Navbar = ({ darkMode, setDarkMode }: NavbarProps) => {
                 href={LINKEDIN_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-mono text-[#4D7CFF] uppercase"
+                className="text-xs font-mono uppercase text-[#0F4CFF]"
               >
                 LinkedIn ↗
               </a>

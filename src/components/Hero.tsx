@@ -1,167 +1,185 @@
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { PORTFOLIO_DATA, GITHUB_URL, LINKEDIN_URL } from '../data/portfolioData';
 
 export const Hero = () => {
-  const { personal, heroRolePills } = PORTFOLIO_DATA;
+  const { personal, heroStats, heroRolePills } = PORTFOLIO_DATA;
 
   return (
-    <section className="relative overflow-hidden">
-      {/* ── TIER 1: Deep Midnight-to-Cobalt Header Banner (Reference Top) ── */}
-      <div
-        className="pt-28 pb-14 md:pt-36 md:pb-20 px-6 md:px-12 text-white"
-        style={{
-          background:
-            'linear-gradient(135deg, #050914 0%, #071436 52%, #0F4CFF 100%)',
-        }}
-      >
-        <div className="max-w-[1440px] mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="font-mono text-xs md:text-sm tracking-[0.22em] uppercase text-white/75 mb-3"
-          >
-            {personal.primaryIdentity}
-          </motion.div>
+    <section className="relative pt-20 pb-0 bg-white dark:bg-[#0A0A0A] border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
+        {/* Swiss Top Grid Bar */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          className="flex flex-wrap items-center justify-between py-4 border-b border-[#E8E8E8] dark:border-[#1E1E1E] gap-2"
+        >
+          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0F4CFF] font-bold">
+            01 · {personal.primaryIdentity}
+          </span>
+          <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#9A9A9A]">
+            {personal.location} · {personal.timezone}
+          </span>
+        </motion.div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08 }}
-            className="font-display text-[clamp(3.6rem,11vw,9.5rem)] leading-[0.88] tracking-tight uppercase text-white select-none"
-          >
-            {personal.fullName}
-          </motion.h1>
+        {/* Main Swiss Asymmetric Hero Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E8E8E8] dark:divide-[#1E1E1E]">
+          {/* Left 8 Cols: Monumental Swiss Typography + Roles + CTAs */}
+          <div className="lg:col-span-8 py-10 md:py-14 pr-0 lg:pr-12 flex flex-col justify-between">
+            <div>
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.55 }}
+                className="text-[clamp(3.6rem,9.5vw,8.5rem)] font-black leading-[0.88] tracking-[-0.04em] text-[#0A0A0A] dark:text-white uppercase select-none mb-8"
+              >
+                VEDANT
+                <br />
+                <span className="text-[#0F4CFF]">LOKHANDE</span>
+              </motion.h1>
 
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.16 }}
-            className="mt-5 text-base md:text-xl text-white/85 max-w-2xl font-light"
-          >
-            {personal.supportingLine}
-          </motion.p>
-        </div>
-      </div>
+              <motion.p
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.12 }}
+                className="text-lg md:text-2xl font-medium text-[#0A0A0A] dark:text-white max-w-2xl leading-snug mb-3"
+              >
+                {personal.supportingLine}
+              </motion.p>
+              <motion.p
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.18 }}
+                className="text-sm text-[#6B6B6B] dark:text-[#9A9A9A] max-w-xl mb-8 leading-relaxed"
+              >
+                {personal.alternativeLine}
+              </motion.p>
+            </div>
 
-      {/* ── TIER 2: Electric Cobalt Feature Block + Black Editorial Sidebar ── */}
-      <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left 8 cols: Cobalt Blue Block with Phone Portrait + Giant "VISION" */}
-        <div className="lg:col-span-8 bg-[#0F4CFF] text-white relative overflow-hidden pt-12 md:pt-16 px-6 md:px-12 flex flex-col justify-between min-h-[540px] md:min-h-[620px]">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start relative z-10">
-            {/* iPhone-style Portrait Frame featuring Vedant's photo */}
-            <motion.div
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.2 }}
-              className="md:col-span-6 flex justify-center md:justify-start"
-            >
-              <div className="relative w-[240px] sm:w-[270px] bg-[#0A0A0A] rounded-[42px] p-2.5 shadow-2xl border-[3px] border-[#1A1A1A]">
-                {/* Dynamic Island */}
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 w-20 h-5 bg-[#0A0A0A] rounded-full z-20" />
-                <div className="overflow-hidden rounded-[32px] aspect-[3/4] bg-[#111]">
-                  <img
-                    src="/vedant-lokhande-og.jpg"
-                    alt="Vedant Kisan Lokhande — Data Science Student & AI/GenAI Builder"
-                    className="w-full h-full object-cover object-top"
-                  />
-                </div>
-              </div>
-            </motion.div>
-
-            {/* Right Editorial Metadata Rules inside Blue Block */}
-            <motion.div
-              initial={{ opacity: 0, x: 16 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.55, delay: 0.25 }}
-              className="md:col-span-6 flex flex-col gap-10 pt-2 md:pt-8"
-            >
-              <div className="border-t border-white/30 pt-3 flex justify-between gap-4 text-xs">
-                <span className="text-white/90 max-w-[210px] leading-relaxed">
-                  {personal.alternativeLine}
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-wider text-white/75 shrink-0">
-                  MSc Data Science
-                </span>
-              </div>
-
-              <div className="border-t border-white/30 pt-3 flex justify-between items-center text-xs">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-white/75">
-                  Core Roles &amp; Collectives
-                </span>
-                <span className="font-mono text-[11px] text-white">
-                  {personal.location} · {personal.timezone}
-                </span>
-              </div>
-
-              <div className="flex flex-wrap gap-2">
+            <div>
+              {/* Swiss Role Matrix */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.25 }}
+                className="flex flex-wrap gap-2 mb-8"
+              >
                 {heroRolePills.map((pill) => (
                   <a
                     key={pill.target}
                     href="#ecosystem"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 hover:bg-white hover:text-[#0F4CFF] border border-white/25 text-white transition-colors text-[11px] font-mono uppercase tracking-wider"
+                    className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E8E8E8] dark:border-[#1E1E1E] hover:border-[#0F4CFF] dark:hover:border-[#0F4CFF] transition-colors group"
                   >
-                    <span className="font-bold">{pill.role}</span>
-                    <span className="opacity-75">· {pill.target}</span>
+                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4CFF] font-bold">
+                      {pill.role}
+                    </span>
+                    <span className="text-xs font-semibold text-[#0A0A0A] dark:text-white">
+                      {pill.target}
+                    </span>
+                    <span className="text-[#9A9A9A] group-hover:text-[#0F4CFF] text-xs">
+                      ↗
+                    </span>
                   </a>
                 ))}
-              </div>
-            </motion.div>
-          </div>
+              </motion.div>
 
-          {/* Giant Bleeding White Display Word at Bottom Edge (matches "VISION" in reference) */}
-          <div
-            aria-hidden="true"
-            className="font-display text-[clamp(5.5rem,18vw,13.5rem)] leading-[0.76] tracking-tight text-white uppercase select-none mt-6 -mb-3 pointer-events-none"
-          >
-            VISION
-          </div>
-        </div>
-
-        {/* Right 4 cols: Pitch Black Editorial Sidebar */}
-        <div className="lg:col-span-4 bg-[#0A0A0A] text-white p-8 md:p-12 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10">
-          <div>
-            <div className="h-2 w-full bg-[#0F4CFF] mb-8" />
-            <div className="flex items-center justify-between mb-6">
-              <span className="font-mono text-[11px] tracking-[0.22em] uppercase text-white/60">
-                01 · Portfolio
-              </span>
-              <ArrowDown size={20} className="text-white" />
+              {/* Sharp Blue Swiss CTAs */}
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.45, delay: 0.32 }}
+                className="flex flex-wrap items-center gap-3"
+              >
+                <a
+                  href="#work"
+                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#0F4CFF] text-white font-mono text-xs font-bold tracking-[0.18em] uppercase hover:bg-[#0033CC] transition-colors"
+                >
+                  View Work →
+                </a>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#0A0A0A] dark:border-white text-[#0A0A0A] dark:text-white font-mono text-xs font-bold tracking-[0.18em] uppercase hover:bg-[#0A0A0A] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0A0A] transition-colors"
+                >
+                  GitHub ↗
+                </a>
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[#6B6B6B] dark:text-[#9A9A9A] hover:text-[#0F4CFF] transition-colors"
+                >
+                  LinkedIn ↗
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 px-4 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[#6B6B6B] dark:text-[#9A9A9A] hover:text-[#0A0A0A] dark:hover:text-white transition-colors"
+                >
+                  Contact →
+                </a>
+              </motion.div>
             </div>
-            <p className="text-sm text-white/75 leading-relaxed mb-8">
-              Exploring data, artificial intelligence and rapid prototyping across hackathons, student communities, and production-grade builds.
-            </p>
           </div>
 
-          <div className="flex flex-col gap-3">
-            <a
-              href="#work"
-              className="w-full py-4 px-6 bg-[#0F4CFF] hover:bg-[#0033CC] text-white font-mono text-xs font-bold tracking-[0.18em] uppercase flex items-center justify-between transition-colors"
-            >
-              <span>View Work</span>
-              <ArrowUpRight size={16} />
-            </a>
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3.5 px-6 border border-white/25 hover:border-white text-white font-mono text-xs tracking-[0.18em] uppercase flex items-center justify-between transition-colors"
-            >
-              <span>GitHub Profile</span>
-              <ArrowUpRight size={15} />
-            </a>
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3.5 px-6 border border-white/25 hover:border-[#0F4CFF] hover:text-[#4D7CFF] text-white/80 font-mono text-xs tracking-[0.18em] uppercase flex items-center justify-between transition-colors"
-            >
-              <span>LinkedIn Profile</span>
-              <ArrowUpRight size={15} />
-            </a>
-          </div>
+          {/* Right 4 Cols: Swiss Blue Framed Portrait */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.98 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="lg:col-span-4 py-10 md:py-14 pl-0 lg:pl-12 flex flex-col justify-between"
+          >
+            <div className="border border-[#E8E8E8] dark:border-[#1E1E1E] p-3 bg-[#F7F9FF] dark:bg-[#111]">
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#0F4CFF]">
+                <img
+                  src="/vedant-lokhande-og.jpg"
+                  alt="Vedant Kisan Lokhande — Data Science Student & AI Builder"
+                  className="w-full h-full object-cover object-top"
+                />
+                <div className="absolute bottom-0 left-0 right-0 bg-[#0F4CFF] text-white px-3 py-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
+                  <span>Vedant K. Lokhande</span>
+                  <span>MSc Data Science</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="mt-4 pt-3 border-t border-[#E8E8E8] dark:border-[#1E1E1E] flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A]">
+              <span>Blue Swiss Grid</span>
+              <span className="text-[#0F4CFF] font-bold">v2.0 · 2026</span>
+            </div>
+          </motion.div>
         </div>
+
+        {/* 4-Column Ruled Swiss Stats Bar (Appears ONLY here) */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="grid grid-cols-2 md:grid-cols-4 border-t border-[#E8E8E8] dark:border-[#1E1E1E]"
+        >
+          {heroStats.map((st, i) => (
+            <div
+              key={st.label}
+              className={`py-7 px-6 ${
+                i < heroStats.length - 1
+                  ? 'border-r border-[#E8E8E8] dark:border-[#1E1E1E]'
+                  : ''
+              } ${
+                i >= 2
+                  ? 'border-t border-[#E8E8E8] dark:border-[#1E1E1E] md:border-t-0'
+                  : ''
+              }`}
+            >
+              <div className="text-3xl md:text-4xl font-black leading-none tracking-tight text-[#0A0A0A] dark:text-white mb-2">
+                {st.value}
+              </div>
+              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4CFF] font-bold mb-1">
+                {st.label}
+              </div>
+              <div className="text-xs text-[#9A9A9A] font-mono">{st.detail}</div>
+            </div>
+          ))}
+        </motion.div>
       </div>
     </section>
   );
