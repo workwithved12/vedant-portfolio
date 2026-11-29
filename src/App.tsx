@@ -5,9 +5,8 @@ import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutBento } from './components/AboutBento';
 import { Work } from './components/Work';
-import { AchievementsGallery } from './components/AchievementsGallery';
 import { AchievementsHeroBand } from './components/AchievementsHeroBand';
-import { HackathonJourney } from './components/HackathonJourney';
+import { AchievementsGallery } from './components/AchievementsGallery';
 import { EcosystemTimeline } from './components/EcosystemTimeline';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
@@ -17,7 +16,7 @@ import { ScrollProgressDock } from './components/ScrollProgressDock';
 export function App() {
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     const saved = localStorage.getItem('theme');
-    return saved ? saved === 'dark' : true; // default: dark
+    return saved ? saved === 'dark' : false; // default: light (Swiss Design is light)
   });
 
   useEffect(() => {
@@ -32,43 +31,26 @@ export function App() {
 
   return (
     <CursorProvider>
-      <div className="min-h-screen relative overflow-hidden bg-[#FAF8F5] dark:bg-[#0B0C10] text-neutral-900 dark:text-neutral-100 selection:bg-amber-300 selection:text-neutral-950 transition-colors duration-300 font-sans cursor-default">
-        {/* Attractive Rotating Background Motion with GSAP Parallax */}
-        <div className="gsap-parallax-slow fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120vw] h-[120vw] max-w-[1200px] max-h-[1200px] animate-spin-slow opacity-20 dark:opacity-5 pointer-events-none -z-10">
-          <div className="absolute top-0 left-1/4 w-1/2 h-1/2 bg-gradient-to-tr from-amber-500/40 via-transparent to-transparent rounded-full blur-3xl mix-blend-multiply dark:mix-blend-lighten" />
-          <div className="absolute bottom-0 right-1/4 w-1/2 h-1/2 bg-gradient-to-bl from-blue-500/20 via-transparent to-transparent rounded-full blur-3xl mix-blend-multiply dark:mix-blend-lighten" />
-        </div>
-        
+      <div className="min-h-screen bg-white dark:bg-[#0A0A0A] text-[#0A0A0A] dark:text-white selection:bg-[#1A4BFF] selection:text-white transition-colors duration-200 font-sans cursor-default">
         <GsapScrollSystem />
         <ScrollProgressDock />
         <CustomCursor />
         <Navbar darkMode={darkMode} setDarkMode={setDarkMode} />
         <main>
-          {/* 1. Hero: Vedant Lokhande */}
+          {/* 01 — Hero */}
           <Hero />
-
-          {/* 2. About: Profile, Education & Skills */}
+          {/* 02 — About */}
           <AboutBento />
-
-          {/* 3. Work / Real Projects */}
+          {/* 03 — Work */}
           <Work />
-
-          {/* 4. Achievements Hero Band – cinematic image carousel */}
+          {/* 04 — Achievements (Hero Band + Gallery) */}
           <AchievementsHeroBand />
-
-          {/* 4b. Achievements, Certifications & Experiences Gallery */}
           <AchievementsGallery />
-
-          {/* 5. Hackathon Journey */}
-          <HackathonJourney />
-
-          {/* 6. Leadership / Communities */}
+          {/* 05 — Leadership & Community */}
           <EcosystemTimeline />
-
-          {/* 7. Contact */}
+          {/* 06 — Contact */}
           <Contact />
         </main>
-        {/* 8. Footer */}
         <Footer />
       </div>
     </CursorProvider>

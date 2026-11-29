@@ -1,159 +1,116 @@
-import { ArrowUpRight } from 'lucide-react';
 import { motion } from 'framer-motion';
-import { PORTFOLIO_DATA } from '../data/portfolioData';
-import { SocialLink } from './SocialLinks';
-import { useCursor } from '../context/CursorContext';
-import { InteractiveCat } from './InteractiveCat';
+import { PORTFOLIO_DATA, GITHUB_URL, LINKEDIN_URL } from '../data/portfolioData';
 
 export const Hero = () => {
   const { personal, heroStats, heroRolePills } = PORTFOLIO_DATA;
-  const { setCursor, resetCursor } = useCursor();
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
-      {/* Dynamic atmospheric lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[650px] h-[350px] bg-gradient-to-tr from-amber-500/10 via-blue-500/10 to-emerald-500/5 rounded-full blur-3xl pointer-events-none -z-10" />
-      <div className="absolute top-10 right-10 w-72 h-72 bg-amber-400/5 rounded-full blur-3xl pointer-events-none -z-10" />
+    <section className="relative pt-28 pb-0 border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
+      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 md:px-12 relative">
-        {/* Large Interactive Cat on the right side */}
-        <div className="absolute right-[-40px] top-1/2 -translate-y-1/2 -mt-[140px] hidden lg:flex items-center justify-center w-[500px] h-[500px] xl:w-[600px] xl:h-[600px] z-10 pointer-events-auto">
-          <InteractiveCat />
-        </div>
+        {/* Top rule with identity tag */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
+          className="flex items-center justify-between py-5 border-b border-[#E8E8E8] dark:border-[#1E1E1E]"
+        >
+          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#1A4BFF]">
+            {personal.primaryIdentity}
+          </span>
+          <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#9A9A9A] hidden sm:block">
+            India · IST UTC+5:30
+          </span>
+        </motion.div>
 
-        <div className="flex flex-col items-start max-w-5xl relative z-20">
-          
-          {/* Subtitle / Category Tracker */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-900/5 dark:bg-white/5 border border-neutral-200/80 dark:border-white/10 mb-8"
-          >
-            <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-            <span className="text-xs sm:text-sm font-mono font-bold tracking-[0.2em] text-neutral-800 dark:text-neutral-200 uppercase">
-              {personal.primaryIdentity}
-            </span>
-          </motion.div>
+        {/* Main Name */}
+        <motion.h1
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="text-[clamp(4rem,12vw,10rem)] font-black leading-[0.88] tracking-[-0.04em] text-[#0A0A0A] dark:text-white uppercase pt-10 pb-2 select-none"
+        >
+          VEDANT<br />
+          <span className="text-transparent" style={{ WebkitTextStroke: '2px #1A4BFF' }}>LOKHANDE</span>
+        </motion.h1>
 
-          {/* MAIN FOCUS: VEDANT LOKHANDE */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="select-none mb-6 relative inline-block w-full"
-          >
-            <h1 className="text-[3.75rem] sm:text-[5.5rem] md:text-[6.5rem] lg:text-[7.5rem] xl:text-[8.5rem] font-extrabold tracking-[-0.045em] leading-[0.92] text-neutral-950 dark:text-white uppercase font-sans">
-              VEDANT <br />
-              <span className="text-neutral-400 dark:text-neutral-500 hover:text-neutral-950 dark:hover:text-white transition-colors duration-300">
-                LOKHANDE
-              </span>
-            </h1>
-          </motion.div>
+        {/* Supporting line */}
+        <motion.p
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+          className="text-lg md:text-xl font-medium text-[#6B6B6B] dark:text-[#9A9A9A] max-w-2xl pt-6 pb-8 leading-snug"
+        >
+          {personal.supportingLine}<br />
+          <span className="text-sm font-normal">{personal.alternativeLine}</span>
+        </motion.p>
 
-          {/* Supporting Line */}
-          <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-xl sm:text-2xl md:text-3xl font-medium tracking-tight text-neutral-700 dark:text-neutral-300 max-w-2xl leading-snug mb-8"
-          >
-            {personal.supportingLine}{' '}
-            <span className="text-neutral-400 dark:text-neutral-500 font-normal block sm:inline text-base sm:text-lg mt-1 sm:mt-0 font-sans">
-              {personal.alternativeLine}
-            </span>
-          </motion.p>
-
-          {/* Role Badges with Custom Cursor Triggers */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.25 }}
-            className="flex flex-wrap items-center gap-2 sm:gap-3 mb-12"
-          >
-            {heroRolePills.map((pill) => (
-              <a
-                key={pill.target}
-                href="#ecosystem"
-                onMouseEnter={() => setCursor(pill.cursor)}
-                onMouseLeave={resetCursor}
-                className="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-[#12141C] border border-neutral-200/90 dark:border-neutral-800 hover:border-amber-500/60 dark:hover:border-amber-400/60 transition-all duration-200 shadow-xs"
-              >
-                <span className="text-[10px] sm:text-[11px] font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  {pill.role}
-                </span>
-                <span className="text-xs font-semibold text-neutral-800 dark:text-neutral-200">
-                  {pill.target}
-                </span>
-                <ArrowUpRight size={12} className="text-neutral-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-              </a>
-            ))}
-          </motion.div>
-
-          {/* Action CTAs: VIEW MY WORK ↗, GITHUB ↗, LINKEDIN ↗ */}
-          <motion.div
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-            className="flex flex-wrap items-center gap-3 mb-16"
-          >
-            {/* Primary Action */}
+        {/* Role Pills — sharp rectangles */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.28 }}
+          className="flex flex-wrap gap-2 pb-8"
+        >
+          {heroRolePills.map(pill => (
             <a
-              href="#work"
-              onMouseEnter={() => setCursor('WORK ↗')}
-              onMouseLeave={resetCursor}
-              className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-neutral-950 text-white dark:bg-white dark:text-neutral-950 text-xs sm:text-sm font-bold tracking-wider hover:bg-neutral-800 dark:hover:bg-neutral-200 transition-all duration-200 shadow-md font-mono"
+              key={pill.target}
+              href="#ecosystem"
+              className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E8E8E8] dark:border-[#1E1E1E] hover:border-[#1A4BFF] dark:hover:border-[#1A4BFF] transition-colors group"
             >
-              <span>VIEW MY WORK</span>
-              <ArrowUpRight
-                size={15}
-                className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
+              <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#1A4BFF]">{pill.role}</span>
+              <span className="text-xs font-semibold text-[#0A0A0A] dark:text-white">{pill.target}</span>
+              <span className="text-[#9A9A9A] group-hover:text-[#1A4BFF] transition-colors text-xs">↗</span>
             </a>
+          ))}
+        </motion.div>
 
-            {/* Small Minimal GitHub & LinkedIn Links */}
-            <SocialLink platform="github" variant="hero" label="GitHub" />
-            <SocialLink platform="linkedin" variant="hero" label="LinkedIn" />
+        {/* CTAs */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35 }}
+          className="flex flex-wrap items-center gap-3 pb-14"
+        >
+          <a href="#work"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-[#1A4BFF] text-white text-sm font-bold tracking-wide hover:bg-[#0033CC] transition-colors">
+            VIEW WORK →
+          </a>
+          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 border border-[#0A0A0A] dark:border-white text-[#0A0A0A] dark:text-white text-sm font-bold tracking-wide hover:bg-[#0A0A0A] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0A0A] transition-colors">
+            GITHUB ↗
+          </a>
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#6B6B6B] dark:text-[#9A9A9A] hover:text-[#1A4BFF] dark:hover:text-[#1A4BFF] transition-colors">
+            LinkedIn ↗
+          </a>
+          <a href="#contact"
+            className="inline-flex items-center gap-2 px-5 py-3 text-sm font-medium text-[#6B6B6B] dark:text-[#9A9A9A] hover:text-[#0A0A0A] dark:hover:text-white transition-colors">
+            Contact →
+          </a>
+        </motion.div>
 
-            <a
-              href="#contact"
-              onMouseEnter={() => setCursor('CONTACT')}
-              onMouseLeave={resetCursor}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white text-xs font-mono font-medium transition-colors"
+        {/* Stats Row — 4 columns, ruled grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.45 }}
+          className="grid grid-cols-2 md:grid-cols-4 border-t border-[#E8E8E8] dark:border-[#1E1E1E]"
+        >
+          {heroStats.map((st, i) => (
+            <div
+              key={st.label}
+              className={`py-8 px-6 ${i < heroStats.length - 1 ? 'border-r border-[#E8E8E8] dark:border-[#1E1E1E]' : ''} ${i >= 2 ? 'border-t border-[#E8E8E8] dark:border-[#1E1E1E] md:border-t-0' : ''}`}
             >
-              <span>Contact</span>
-              <ArrowUpRight size={13} />
-            </a>
-          </motion.div>
-
-          {/* Hero Metadata Statistics Grid */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="w-full grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 pt-10 border-t border-neutral-200/80 dark:border-neutral-800/80"
-          >
-            {heroStats.map((st) => (
-              <div
-                key={st.label}
-                onMouseEnter={() => setCursor(st.cursor)}
-                onMouseLeave={resetCursor}
-                className="rounded-2xl p-5 bg-white/70 dark:bg-neutral-900/40 border border-neutral-200/70 dark:border-neutral-800/80 backdrop-blur-xs hover:border-neutral-400 dark:hover:border-neutral-600 transition-all cursor-default"
-              >
-                <div className="text-3xl sm:text-4xl font-extrabold font-mono tracking-tight text-neutral-950 dark:text-white mb-1">
-                  {st.value}
-                </div>
-                <div className="text-xs font-mono font-bold tracking-wider text-neutral-700 dark:text-neutral-300 uppercase">
-                  {st.label}
-                </div>
-                <div className="text-[11px] text-neutral-400 dark:text-neutral-500 font-mono mt-0.5">
-                  {st.detail}
-                </div>
+              <div className="text-[2.5rem] font-black leading-none tracking-tight text-[#0A0A0A] dark:text-white mb-2">
+                {st.value}
               </div>
-            ))}
-          </motion.div>
+              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#1A4BFF] mb-1">{st.label}</div>
+              <div className="text-xs text-[#9A9A9A] font-mono">{st.detail}</div>
+            </div>
+          ))}
+        </motion.div>
 
-        </div>
       </div>
     </section>
   );
