@@ -1,48 +1,64 @@
-import { PORTFOLIO_DATA, GITHUB_URL, LINKEDIN_URL } from '../data/portfolioData';
+import {
+  PORTFOLIO_DATA,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  INSTAGRAM_URL,
+} from '../data/portfolioData';
 
 export const Footer = () => {
   const year = new Date().getFullYear();
   return (
-    <footer className="bg-[#0A0A0A] text-white">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-        <div className="flex flex-col md:flex-row md:items-center justify-between py-12 border-b border-white/10 gap-6">
+    <footer className="bg-[#E4E4E8] dark:bg-[#08090C] text-[#0A0A0A] dark:text-white border-t border-black/5 dark:border-white/10">
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 py-12">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-black/10 dark:border-white/10">
           <div>
-            <div className="font-black text-2xl tracking-tight uppercase mb-1">
+            <div className="text-xl font-bold tracking-tight uppercase">
               {PORTFOLIO_DATA.personal.displayName}
             </div>
-            <div className="font-mono text-[10px] tracking-[0.25em] uppercase text-white/50">
-              {PORTFOLIO_DATA.personal.primaryIdentity}
+            <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
+              Technology × Creativity · Data Science, AI &amp; Hackathons
             </div>
           </div>
-          <div className="flex flex-wrap gap-6">
-            {[
-              { label: 'About', href: '#about' },
-              { label: 'Work', href: '#work' },
-              { label: 'Achievements', href: '#achievements' },
-              { label: 'Leadership', href: '#ecosystem' },
-              { label: 'Contact', href: '#contact' },
-            ].map((l) => (
-              <a
-                key={l.label}
-                href={l.href}
-                className="text-xs font-mono uppercase tracking-wider text-white/60 hover:text-[#4D7CFF] transition-colors"
-              >
-                {l.label}
-              </a>
-            ))}
+
+          <div className="flex flex-wrap gap-6 text-xs font-medium text-neutral-600 dark:text-neutral-400">
+            <a href="#home" className="hover:text-[#0F4CFF] transition-colors">
+              Home
+            </a>
+            <a href="#about" className="hover:text-[#0F4CFF] transition-colors">
+              About
+            </a>
+            <a href="#work" className="hover:text-[#0F4CFF] transition-colors">
+              Work
+            </a>
+            <a
+              href="#achievements"
+              className="hover:text-[#0F4CFF] transition-colors"
+            >
+              Achievements
+            </a>
+            <a
+              href="#journey"
+              className="hover:text-[#0F4CFF] transition-colors"
+            >
+              Journey
+            </a>
+            <a
+              href="#contact"
+              className="hover:text-[#0F4CFF] transition-colors"
+            >
+              Contact
+            </a>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between py-6 gap-4">
-          <div className="font-mono text-xs text-white/45">
-            © {year} Vedant Kisan Lokhande · vedantlokhande.in
-          </div>
+        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
+          <span>© {year} Vedant Kisan Lokhande · vedantlokhande.in</span>
           <div className="flex gap-5">
             <a
               href={GITHUB_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-white/60 hover:text-[#4D7CFF] transition-colors"
+              className="hover:text-[#0F4CFF] transition-colors"
             >
               GitHub ↗
             </a>
@@ -50,13 +66,21 @@ export const Footer = () => {
               href={LINKEDIN_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-xs font-mono text-white/60 hover:text-[#4D7CFF] transition-colors"
+              className="hover:text-[#0F4CFF] transition-colors"
             >
               LinkedIn ↗
             </a>
             <a
+              href={INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-[#0F4CFF] transition-colors"
+            >
+              Instagram ↗
+            </a>
+            <a
               href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-              className="text-xs font-mono text-white/60 hover:text-[#4D7CFF] transition-colors"
+              className="hover:text-[#0F4CFF] transition-colors"
             >
               Email ↗
             </a>

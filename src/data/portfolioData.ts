@@ -4,6 +4,8 @@
 // ==========================================
 export const GITHUB_URL = "https://github.com/workwithved12";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/vedant-lokhande-ab190a351/";
+export const INSTAGRAM_URL = "https://www.instagram.com/";
+export const LOVABLE_PROJECT_URL = "https://lovable.dev/projects/9b3a25d4-9326-4111-bb8e-2ca061974f09";
 export const EMAIL_ADDRESS = "workwithved12@gmail.com";
 export const PHONE_NUMBER = "+91 8482922271";
 
@@ -372,6 +374,22 @@ export const PORTFOLIO_DATA = {
       ],
       cursorLabel: "MEMBER",
       accentColor: "from-purple-500 to-violet-700"
+    },
+    {
+      id: "techudaan",
+      entity: "TECHUDAAN",
+      role: "Event Head / Organising Team",
+      type: "Leadership",
+      year: "2024 — 2025",
+      summary: "Served as Event Head on the organising team for TechUdaan, coordinating student technical activities, logistics, and event execution.",
+      highlights: [
+        "Event Head & Organising Team",
+        "Student Technical Event Execution",
+        "Cross-Team Coordination & Operations",
+        "Campus Technology Community Building"
+      ],
+      cursorLabel: "EVENT HEAD",
+      accentColor: "from-blue-500 to-indigo-600"
     },
     {
       id: "hackathons-10plus",

@@ -1,186 +1,210 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { PORTFOLIO_DATA, GITHUB_URL, LINKEDIN_URL } from '../data/portfolioData';
+import { ArrowUpRight } from 'lucide-react';
+import { PORTFOLIO_DATA } from '../data/portfolioData';
+
+const HERO_GALLERY_PREVIEWS = [
+  {
+    id: 'portrait',
+    title: 'Vedant Lokhande',
+    tag: 'Portrait · 2026',
+    url: '/vedant-lokhande-og.jpg',
+  },
+  {
+    id: 'sih',
+    title: 'SIH 2026 Sprint',
+    tag: 'Parul University',
+    url: '/achievements/sih-2026-team.jpg',
+  },
+  {
+    id: 'mtw',
+    title: 'Mumbai Tech Week',
+    tag: 'Tech Summit',
+    url: '/achievements/mumbai-tech-week-1.jpg',
+  },
+  {
+    id: 'stage',
+    title: 'Gemini Stage Talk',
+    tag: 'Presentation',
+    url: '/achievements/speaking-stage-1.jpg',
+  },
+  {
+    id: 'recognition',
+    title: 'Stage Recognition',
+    tag: 'Community',
+    url: '/achievements/speaking-recognition.jpg',
+  },
+];
 
 export const Hero = () => {
-  const { personal, heroStats, heroRolePills } = PORTFOLIO_DATA;
+  const { personal } = PORTFOLIO_DATA;
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const activePreview = HERO_GALLERY_PREVIEWS[selectedIndex];
 
   return (
-    <section className="relative pt-20 pb-0 bg-white dark:bg-[#0A0A0A] border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-        {/* Swiss Top Grid Bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.4 }}
-          className="flex flex-wrap items-center justify-between py-4 border-b border-[#E8E8E8] dark:border-[#1E1E1E] gap-2"
-        >
-          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0F4CFF] font-bold">
-            01 · {personal.primaryIdentity}
-          </span>
-          <span className="font-mono text-[11px] tracking-[0.2em] uppercase text-[#9A9A9A]">
-            {personal.location} · {personal.timezone}
-          </span>
-        </motion.div>
+    <section
+      id="home"
+      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#E7E7EB] via-[#F2F2F5] to-[#DCDCE2] dark:from-[#0C0D11] dark:via-[#14151C] dark:to-[#0A0B0E] flex items-center justify-center pt-24 pb-16 px-4 sm:px-8"
+    >
+      {/* Top-right subtle signature */}
+      <div className="absolute top-20 right-8 hidden xl:block text-xs font-mono tracking-widest text-neutral-500 dark:text-neutral-400">
+        vedantlokhande.in
+      </div>
 
-        {/* Main Swiss Asymmetric Hero Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E8E8E8] dark:divide-[#1E1E1E]">
-          {/* Left 8 Cols: Monumental Swiss Typography + Roles + CTAs */}
-          <div className="lg:col-span-8 py-10 md:py-14 pr-0 lg:pr-12 flex flex-col justify-between">
+      {/* Full-Screen Dominant Background Portrait Behind the Glass Panel */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
+        <motion.img
+          initial={{ scale: 1.06, opacity: 0 }}
+          animate={{ scale: 1, opacity: 1 }}
+          transition={{ duration: 1, ease: 'easeOut' }}
+          src="/vedant-lokhande-og.jpg"
+          alt="Vedant Kisan Lokhande portrait"
+          className="h-[104vh] max-h-[1050px] w-auto max-w-none object-cover object-top select-none opacity-90 dark:opacity-55 drop-shadow-[0_30px_60px_rgba(0,0,0,0.22)]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#DCDCE2]/70 via-transparent to-[#E7E7EB]/40 dark:from-[#0A0B0E]/85 dark:via-transparent dark:to-[#0C0D11]/55" />
+      </div>
+
+      {/* Central Floating Glassmorphism Panel (Reference Match) */}
+      <motion.div
+        initial={{ opacity: 0, y: 28 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.75, ease: 'easeOut' }}
+        className="relative z-10 w-full max-w-[1160px] rounded-[30px] bg-white/40 dark:bg-black/45 backdrop-blur-2xl border border-white/65 dark:border-white/15 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.25)] p-6 sm:p-10 md:p-12 overflow-hidden"
+      >
+        {/* Subtle Glass Specular Top Edge */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          {/* LEFT SIDE: Typography + CTAs + Interactive Strip */}
+          <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55 }}
-                className="text-[clamp(3.6rem,9.5vw,8.5rem)] font-black leading-[0.88] tracking-[-0.04em] text-[#0A0A0A] dark:text-white uppercase select-none mb-8"
-              >
-                VEDANT
-                <br />
-                <span className="text-[#0F4CFF]">LOKHANDE</span>
-              </motion.h1>
+              <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#0F4CFF] dark:text-[#4D7CFF] font-semibold mb-3">
+                HELLO, I&apos;M VEDANT
+              </p>
 
-              <motion.p
-                initial={{ opacity: 0, y: 14 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.12 }}
-                className="text-lg md:text-2xl font-medium text-[#0A0A0A] dark:text-white max-w-2xl leading-snug mb-3"
-              >
-                {personal.supportingLine}
-              </motion.p>
-              <motion.p
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.18 }}
-                className="text-sm text-[#6B6B6B] dark:text-[#9A9A9A] max-w-xl mb-8 leading-relaxed"
-              >
-                {personal.alternativeLine}
-              </motion.p>
-            </div>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#0A0A0A] dark:text-white leading-[0.98] mb-3">
+                {personal.displayName}
+              </h1>
 
-            <div>
-              {/* Swiss Role Matrix */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.25 }}
-                className="flex flex-wrap gap-2 mb-8"
-              >
-                {heroRolePills.map((pill) => (
-                  <a
-                    key={pill.target}
-                    href="#ecosystem"
-                    className="inline-flex items-center gap-2 px-3 py-1.5 border border-[#E8E8E8] dark:border-[#1E1E1E] hover:border-[#0F4CFF] dark:hover:border-[#0F4CFF] transition-colors group"
-                  >
-                    <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4CFF] font-bold">
-                      {pill.role}
-                    </span>
-                    <span className="text-xs font-semibold text-[#0A0A0A] dark:text-white">
-                      {pill.target}
-                    </span>
-                    <span className="text-[#9A9A9A] group-hover:text-[#0F4CFF] text-xs">
-                      ↗
-                    </span>
-                  </a>
-                ))}
-              </motion.div>
+              <p className="text-lg sm:text-xl font-medium text-[#0A0A0A]/80 dark:text-white/85 mb-4">
+                Technology <span className="text-[#0F4CFF] dark:text-[#4D7CFF]">×</span> Creativity
+              </p>
 
-              {/* Sharp Blue Swiss CTAs */}
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.45, delay: 0.32 }}
-                className="flex flex-wrap items-center gap-3"
-              >
+              <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 max-w-md leading-relaxed mb-7">
+                {personal.supportingLine} Exploring data science, artificial intelligence, and building through hackathons and communities.
+              </p>
+
+              {/* Action Pills */}
+              <div className="flex flex-wrap items-center gap-3 mb-9">
                 <a
                   href="#work"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#0F4CFF] text-white font-mono text-xs font-bold tracking-[0.18em] uppercase hover:bg-[#0033CC] transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0A0A0A] dark:bg-white text-white dark:text-[#0A0A0A] text-xs sm:text-sm font-medium hover:bg-[#0F4CFF] dark:hover:bg-[#0F4CFF] dark:hover:text-white transition-colors shadow-md"
                 >
-                  View Work →
-                </a>
-                <a
-                  href={GITHUB_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#0A0A0A] dark:border-white text-[#0A0A0A] dark:text-white font-mono text-xs font-bold tracking-[0.18em] uppercase hover:bg-[#0A0A0A] hover:text-white dark:hover:bg-white dark:hover:text-[#0A0A0A] transition-colors"
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-5 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[#6B6B6B] dark:text-[#9A9A9A] hover:text-[#0F4CFF] transition-colors"
-                >
-                  LinkedIn ↗
+                  <span>Explore My Work</span>
+                  <ArrowUpRight size={15} />
                 </a>
                 <a
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-4 py-3.5 font-mono text-xs uppercase tracking-[0.14em] text-[#6B6B6B] dark:text-[#9A9A9A] hover:text-[#0A0A0A] dark:hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/75 dark:bg-white/10 backdrop-blur-md border border-white/70 dark:border-white/20 text-[#0A0A0A] dark:text-white text-xs sm:text-sm font-medium hover:border-[#0F4CFF] hover:text-[#0F4CFF] transition-colors"
                 >
-                  Contact →
+                  <span>Let&apos;s Connect</span>
                 </a>
-              </motion.div>
+              </div>
+            </div>
+
+            {/* Bottom Interactive Photo Strip (Matches Reference) */}
+            <div className="inline-flex items-center gap-3 p-2 rounded-2xl bg-black/15 dark:bg-white/10 backdrop-blur-md border border-white/30 dark:border-white/10 self-start">
+              <div className="flex items-center gap-1.5">
+                {HERO_GALLERY_PREVIEWS.slice(0, 4).map((item, idx) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setSelectedIndex(idx)}
+                    className={`w-10 h-10 rounded-xl overflow-hidden border transition-all ${
+                      selectedIndex === idx
+                        ? 'border-[#0F4CFF] scale-105'
+                        : 'border-white/40 opacity-80 hover:opacity-100'
+                    }`}
+                    aria-label={`Preview ${item.title}`}
+                  >
+                    <img
+                      src={item.url}
+                      alt={item.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+              <a
+                href="#journey"
+                className="px-3 text-xs font-medium text-[#0A0A0A] dark:text-white hover:text-[#0F4CFF] transition-colors whitespace-nowrap"
+              >
+                View more →
+              </a>
             </div>
           </div>
 
-          {/* Right 4 Cols: Swiss Blue Framed Portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.98 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="lg:col-span-4 py-10 md:py-14 pl-0 lg:pl-12 flex flex-col justify-between"
-          >
-            <div className="border border-[#E8E8E8] dark:border-[#1E1E1E] p-3 bg-[#F7F9FF] dark:bg-[#111]">
-              <div className="relative aspect-[4/5] overflow-hidden bg-[#0F4CFF]">
+          {/* RIGHT SIDE: Nested Translucent Visual Card + Vertical Thumbnail Selector */}
+          <div className="lg:col-span-6 flex items-center gap-4 justify-end">
+            {/* Nested Glass Showcase Card */}
+            <div className="relative flex-1 rounded-3xl bg-neutral-900/20 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/15 p-3 sm:p-4 shadow-xl">
+              <div className="relative aspect-[4/5] sm:aspect-[5/6] w-full overflow-hidden rounded-2xl bg-neutral-200 dark:bg-neutral-900">
                 <img
-                  src="/vedant-lokhande-og.jpg"
-                  alt="Vedant Kisan Lokhande — Data Science Student & AI Builder"
-                  className="w-full h-full object-cover object-top"
+                  src={activePreview.url}
+                  alt={activePreview.title}
+                  className="w-full h-full object-cover transition-all duration-500"
                 />
-                <div className="absolute bottom-0 left-0 right-0 bg-[#0F4CFF] text-white px-3 py-2 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em]">
-                  <span>Vedant K. Lokhande</span>
-                  <span>MSc Data Science</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/75">
+                      {activePreview.tag}
+                    </div>
+                    <div className="text-base sm:text-lg font-semibold">
+                      {activePreview.title}
+                    </div>
+                  </div>
+                  <a
+                    href="#achievements"
+                    className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[11px] font-medium hover:bg-[#0F4CFF] hover:border-[#0F4CFF] transition-colors"
+                  >
+                    Details ↗
+                  </a>
                 </div>
               </div>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-[#E8E8E8] dark:border-[#1E1E1E] flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-[#9A9A9A]">
-              <span>Blue Swiss Grid</span>
-              <span className="text-[#0F4CFF] font-bold">v2.0 · 2026</span>
+            {/* Vertical Thumbnail Selector Stack (Matches Reference Right Edge) */}
+            <div className="hidden sm:flex flex-col gap-2.5">
+              {HERO_GALLERY_PREVIEWS.map((item, idx) => (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => setSelectedIndex(idx)}
+                  aria-label={`Select ${item.title}`}
+                  className={`w-11 h-11 rounded-full overflow-hidden border-2 transition-all ${
+                    selectedIndex === idx
+                      ? 'border-[#0F4CFF] scale-110 shadow-md'
+                      : 'border-white/55 dark:border-white/20 opacity-75 hover:opacity-100'
+                  }`}
+                >
+                  <img
+                    src={item.url}
+                    alt={item.title}
+                    className="w-full h-full object-cover"
+                  />
+                </button>
+              ))}
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* 4-Column Ruled Swiss Stats Bar (Appears ONLY here) */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="grid grid-cols-2 md:grid-cols-4 border-t border-[#E8E8E8] dark:border-[#1E1E1E]"
-        >
-          {heroStats.map((st, i) => (
-            <div
-              key={st.label}
-              className={`py-7 px-6 ${
-                i < heroStats.length - 1
-                  ? 'border-r border-[#E8E8E8] dark:border-[#1E1E1E]'
-                  : ''
-              } ${
-                i >= 2
-                  ? 'border-t border-[#E8E8E8] dark:border-[#1E1E1E] md:border-t-0'
-                  : ''
-              }`}
-            >
-              <div className="text-3xl md:text-4xl font-black leading-none tracking-tight text-[#0A0A0A] dark:text-white mb-2">
-                {st.value}
-              </div>
-              <div className="font-mono text-[10px] tracking-[0.2em] uppercase text-[#0F4CFF] font-bold mb-1">
-                {st.label}
-              </div>
-              <div className="text-xs text-[#9A9A9A] font-mono">{st.detail}</div>
-            </div>
-          ))}
-        </motion.div>
-      </div>
+        {/* Subtle Bottom Metadata Strip inside Glass Panel */}
+        <div className="mt-8 pt-4 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-neutral-700 dark:text-neutral-300">
+          <span>© 2026 Vedant Kisan Lokhande</span>
+          <span>MSc Data Science · AI / GenAI Builder · Tech Lead</span>
+        </div>
+      </motion.div>
     </section>
   );
 };

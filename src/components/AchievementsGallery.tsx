@@ -220,6 +220,11 @@ export const AchievementsGallery = () => {
                               </dd>
                             </div>
                           )}
+                          {item.id === 'power-bi-microsoft' && (
+                            <div className="col-span-2 pt-2 text-[11px] text-neutral-500">
+                              Course completion certificate issued by Simplilearn SkillUp (not an official Microsoft certification).
+                            </div>
+                          )}
                         </dl>
                       )}
 

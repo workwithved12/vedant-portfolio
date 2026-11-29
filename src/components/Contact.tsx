@@ -1,7 +1,13 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { ArrowUpRight } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import { PORTFOLIO_DATA, GITHUB_URL, LINKEDIN_URL } from '../data/portfolioData';
+import {
+  PORTFOLIO_DATA,
+  GITHUB_URL,
+  LINKEDIN_URL,
+  INSTAGRAM_URL,
+} from '../data/portfolioData';
 
 export const Contact = () => {
   const { personal } = PORTFOLIO_DATA;
@@ -30,157 +36,164 @@ export const Contact = () => {
   return (
     <section
       id="contact"
-      className="bg-white dark:bg-[#0A0A0A] border-b border-[#E8E8E8] dark:border-[#1E1E1E]"
+      className="py-24 md:py-32 px-4 sm:px-8 bg-[#ECECEF] dark:bg-[#0A0B0E]"
     >
-      <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-        {/* Swiss Section Header */}
-        <div className="flex items-baseline gap-6 py-12 border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
-          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#0F4CFF] font-bold">
-            06
-          </span>
-          <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-black tracking-tight text-[#0A0A0A] dark:text-white uppercase leading-none">
-            Contact
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#E8E8E8] dark:divide-[#1E1E1E]">
-          {/* Left: Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-            className="lg:col-span-5 py-12 pr-0 lg:pr-12"
-          >
-            <h3 className="text-4xl md:text-5xl font-black tracking-tight text-[#0A0A0A] dark:text-white leading-[0.98] uppercase mb-6">
-              Let&apos;s work
-              <br />
-              <span className="text-[#0F4CFF]">together.</span>
-            </h3>
-            <p className="text-sm text-[#6B6B6B] dark:text-[#9A9A9A] leading-relaxed mb-10 max-w-sm">
-              Whether you&apos;re looking for a Data Science collaborator, a GenAI builder, or someone who thrives in hackathon-speed sprints — reach out directly.
-            </p>
-
-            <div className="flex flex-col gap-4 mb-10">
+      <div className="max-w-[1240px] mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.55 }}
+          className="rounded-[30px] bg-white/75 dark:bg-white/[0.05] backdrop-blur-2xl border border-white/80 dark:border-white/15 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.12)] p-8 sm:p-12 md:p-14"
+        >
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            {/* Left Info */}
+            <div className="lg:col-span-5 flex flex-col justify-between gap-8">
               <div>
-                <div className="font-mono text-[9px] tracking-[0.25em] uppercase text-[#9A9A9A] mb-1">
-                  Email
-                </div>
-                <button
-                  onClick={handleCopyEmail}
-                  className="text-sm font-medium text-[#0A0A0A] dark:text-white hover:text-[#0F4CFF] transition-colors flex items-center gap-2"
-                >
-                  {personal.email}
-                  <span className="font-mono text-[10px] text-[#9A9A9A]">
-                    {copiedEmail ? '✓ Copied' : '→ Copy'}
+                <p className="font-mono text-xs tracking-[0.24em] uppercase text-[#0F4CFF] dark:text-[#4D7CFF] mb-3">
+                  Contact
+                </p>
+                <h2 className="text-4xl sm:text-5xl font-bold tracking-tight text-[#0A0A0A] dark:text-white leading-[1.04] mb-5">
+                  Have an ambitious idea?
+                  <span className="block text-[#0F4CFF] dark:text-[#4D7CFF]">
+                    Let&apos;s build it.
                   </span>
-                </button>
-              </div>
-              <div>
-                <div className="font-mono text-[9px] tracking-[0.25em] uppercase text-[#9A9A9A] mb-1">
-                  Phone
-                </div>
-                <span className="text-sm font-mono text-[#6B6B6B] dark:text-[#9A9A9A]">
-                  {personal.phone}
-                </span>
-              </div>
-            </div>
-
-            <div className="flex gap-3">
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] dark:text-white border border-[#E8E8E8] dark:border-[#1E1E1E] px-4 py-2 hover:border-[#0F4CFF] hover:text-[#0F4CFF] transition-colors"
-              >
-                GitHub ↗
-              </a>
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-mono uppercase tracking-wider text-[#0A0A0A] dark:text-white border border-[#E8E8E8] dark:border-[#1E1E1E] px-4 py-2 hover:border-[#0F4CFF] hover:text-[#0F4CFF] transition-colors"
-              >
-                LinkedIn ↗
-              </a>
-            </div>
-          </motion.div>
-
-          {/* Right: Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 16 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="lg:col-span-7 py-12 pl-0 lg:pl-12"
-          >
-            {formSubmitted ? (
-              <div className="border border-[#0F4CFF] p-12 text-center">
-                <div className="text-4xl font-black text-[#0F4CFF] mb-3">✓</div>
-                <div className="text-xl font-bold text-[#0A0A0A] dark:text-white mb-2">
-                  Message Sent
-                </div>
-                <p className="text-sm text-[#9A9A9A]">
-                  Thanks for reaching out. I&apos;ll get back to you soon.
+                </h2>
+                <p className="text-sm sm:text-base text-neutral-600 dark:text-neutral-300 leading-relaxed max-w-sm">
+                  Open to Data Science collaborations, GenAI projects, hackathons, and creative technology opportunities.
                 </p>
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+
+              <div className="space-y-4">
                 <div>
-                  <label className="font-mono text-[9px] tracking-[0.25em] uppercase text-[#9A9A9A] block mb-2">
-                    Your Name
-                  </label>
-                  <input
-                    type="text"
-                    placeholder="e.g. Priya Sharma"
-                    required
-                    value={formData.name}
-                    onChange={(e) =>
-                      setFormData((p) => ({ ...p, name: e.target.value }))
-                    }
-                    className="w-full border border-[#E8E8E8] dark:border-[#1E1E1E] bg-transparent px-4 py-3 text-sm text-[#0A0A0A] dark:text-white placeholder-[#9A9A9A] focus:outline-none focus:border-[#0F4CFF] transition-colors font-mono"
-                  />
+                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-1">
+                    Email
+                  </div>
+                  <button
+                    onClick={handleCopyEmail}
+                    className="text-sm sm:text-base font-medium text-[#0A0A0A] dark:text-white hover:text-[#0F4CFF] transition-colors flex items-center gap-2"
+                  >
+                    <span>{personal.email}</span>
+                    <span className="font-mono text-[11px] text-neutral-500">
+                      {copiedEmail ? '✓ Copied' : 'Copy'}
+                    </span>
+                  </button>
                 </div>
+
                 <div>
-                  <label className="font-mono text-[9px] tracking-[0.25em] uppercase text-[#9A9A9A] block mb-2">
-                    Your Email
-                  </label>
-                  <input
-                    type="email"
-                    placeholder="e.g. hello@domain.com"
-                    required
-                    value={formData.email}
-                    onChange={(e) =>
-                      setFormData((p) => ({ ...p, email: e.target.value }))
-                    }
-                    className="w-full border border-[#E8E8E8] dark:border-[#1E1E1E] bg-transparent px-4 py-3 text-sm text-[#0A0A0A] dark:text-white placeholder-[#9A9A9A] focus:outline-none focus:border-[#0F4CFF] transition-colors font-mono"
-                  />
+                  <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 mb-1">
+                    Phone
+                  </div>
+                  <span className="text-sm font-mono text-neutral-700 dark:text-neutral-300">
+                    {personal.phone}
+                  </span>
                 </div>
-                <div>
-                  <label className="font-mono text-[9px] tracking-[0.25em] uppercase text-[#9A9A9A] block mb-2">
-                    Message / Opportunity
-                  </label>
-                  <textarea
-                    rows={5}
-                    placeholder="Tell me about your project or opportunity..."
-                    required
-                    value={formData.message}
-                    onChange={(e) =>
-                      setFormData((p) => ({ ...p, message: e.target.value }))
-                    }
-                    className="w-full border border-[#E8E8E8] dark:border-[#1E1E1E] bg-transparent px-4 py-3 text-sm text-[#0A0A0A] dark:text-white placeholder-[#9A9A9A] focus:outline-none focus:border-[#0F4CFF] transition-colors font-mono resize-none"
-                  />
-                </div>
-                <button
-                  type="submit"
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-[#0F4CFF] text-white font-mono text-xs font-bold tracking-[0.18em] uppercase hover:bg-[#0033CC] transition-colors self-start"
+              </div>
+
+              <div className="flex flex-wrap gap-2.5">
+                <a
+                  href={LINKEDIN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/5 dark:bg-white/10 text-xs font-medium text-[#0A0A0A] dark:text-white hover:bg-[#0F4CFF] hover:text-white transition-colors"
                 >
-                  Send Message →
-                </button>
-              </form>
-            )}
-          </motion.div>
-        </div>
+                  <span>LinkedIn</span>
+                  <ArrowUpRight size={13} />
+                </a>
+                <a
+                  href={GITHUB_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/5 dark:bg-white/10 text-xs font-medium text-[#0A0A0A] dark:text-white hover:bg-[#0F4CFF] hover:text-white transition-colors"
+                >
+                  <span>GitHub</span>
+                  <ArrowUpRight size={13} />
+                </a>
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-black/5 dark:bg-white/10 text-xs font-medium text-[#0A0A0A] dark:text-white hover:bg-[#0F4CFF] hover:text-white transition-colors"
+                >
+                  <span>Instagram</span>
+                  <ArrowUpRight size={13} />
+                </a>
+              </div>
+            </div>
+
+            {/* Right Form */}
+            <div className="lg:col-span-7">
+              {formSubmitted ? (
+                <div className="rounded-3xl bg-[#0F4CFF]/10 border border-[#0F4CFF]/30 p-12 text-center">
+                  <div className="text-3xl font-bold text-[#0F4CFF] mb-2">
+                    Message Sent
+                  </div>
+                  <p className="text-sm text-neutral-600 dark:text-neutral-300">
+                    Thanks for reaching out. I&apos;ll get back to you soon.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 block mb-2">
+                        Your Name
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="e.g. Priya Sharma"
+                        required
+                        value={formData.name}
+                        onChange={(e) =>
+                          setFormData((p) => ({ ...p, name: e.target.value }))
+                        }
+                        className="w-full rounded-2xl bg-white/80 dark:bg-white/5 border border-black/10 dark:border-white/15 px-4 py-3 text-sm text-[#0A0A0A] dark:text-white placeholder-neutral-400 focus:outline-none focus:border-[#0F4CFF] transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 block mb-2">
+                        Your Email
+                      </label>
+                      <input
+                        type="email"
+                        placeholder="e.g. hello@domain.com"
+                        required
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData((p) => ({ ...p, email: e.target.value }))
+                        }
+                        className="w-full rounded-2xl bg-white/80 dark:bg-white/5 border border-black/10 dark:border-white/15 px-4 py-3 text-sm text-[#0A0A0A] dark:text-white placeholder-neutral-400 focus:outline-none focus:border-[#0F4CFF] transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-500 block mb-2">
+                      Message
+                    </label>
+                    <textarea
+                      rows={4}
+                      placeholder="Tell me about your idea, project, or opportunity..."
+                      required
+                      value={formData.message}
+                      onChange={(e) =>
+                        setFormData((p) => ({ ...p, message: e.target.value }))
+                      }
+                      className="w-full rounded-2xl bg-white/80 dark:bg-white/5 border border-black/10 dark:border-white/15 px-4 py-3 text-sm text-[#0A0A0A] dark:text-white placeholder-neutral-400 focus:outline-none focus:border-[#0F4CFF] transition-colors resize-none"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#0A0A0A] dark:bg-white text-white dark:text-[#0A0A0A] text-xs font-semibold uppercase tracking-[0.16em] hover:bg-[#0F4CFF] dark:hover:bg-[#0F4CFF] dark:hover:text-white transition-colors shadow-md"
+                  >
+                    Send Message →
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );
