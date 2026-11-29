@@ -1,90 +1,93 @@
-import {
-  PORTFOLIO_DATA,
-  GITHUB_URL,
-  LINKEDIN_URL,
-  INSTAGRAM_URL,
-} from '../data/portfolioData';
+"use client";
+import { GITHUB_URL, LINKEDIN_URL, INSTAGRAM_URL, PORTFOLIO_DATA } from '../data/portfolioData';
+
+const NAV = ['Home', 'About', 'Projects', 'Experience', 'Achievements', 'Skills', 'Contact'];
+const NAV_HREFS: Record<string, string> = {
+  Home: '#home', About: '#about', Projects: '#work', Experience: '#leadership',
+  Achievements: '#achievements', Skills: '#skills', Contact: '#contact',
+};
 
 export const Footer = () => {
   const year = new Date().getFullYear();
-  return (
-    <footer className="bg-[#E4E4E8] dark:bg-[#08090C] text-[#0A0A0A] dark:text-white border-t border-black/5 dark:border-white/10">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-8 py-12">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-black/10 dark:border-white/10">
-          <div>
-            <div className="text-xl font-bold tracking-tight uppercase">
-              {PORTFOLIO_DATA.personal.displayName}
-            </div>
-            <div className="text-xs text-neutral-600 dark:text-neutral-400 mt-1">
-              Technology × Creativity · Data Science, AI &amp; Hackathons
-            </div>
-          </div>
+  const { personal } = PORTFOLIO_DATA;
 
-          <div className="flex flex-wrap gap-6 text-xs font-medium text-neutral-600 dark:text-neutral-400">
-            <a href="#home" className="hover:text-[#0F4CFF] transition-colors">
-              Home
-            </a>
-            <a href="#about" className="hover:text-[#0F4CFF] transition-colors">
-              About
-            </a>
-            <a href="#work" className="hover:text-[#0F4CFF] transition-colors">
-              Work
-            </a>
-            <a
-              href="#achievements"
-              className="hover:text-[#0F4CFF] transition-colors"
+  return (
+    <footer className="bg-[#080808] border-t border-[#292929] px-6 sm:px-10 py-16">
+      <div className="max-w-[1400px] mx-auto">
+
+        {/* Top — large name + tagline */}
+        <div className="mb-12 pb-12 border-b border-[#292929] flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+          <div>
+            <div
+              className="font-['Anton'] text-[#F5F5F5] leading-[0.92] uppercase mb-3"
+              style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', letterSpacing: '-0.02em' }}
             >
-              Achievements
-            </a>
-            <a
-              href="#journey"
-              className="hover:text-[#0F4CFF] transition-colors"
-            >
-              Journey
-            </a>
-            <a
-              href="#contact"
-              className="hover:text-[#0F4CFF] transition-colors"
-            >
-              Contact
-            </a>
+              VEDANT<br />
+              <span className="text-[#E50920]">LOKHANDE</span>
+            </div>
+            <p className="text-[#999999] text-sm font-medium">
+              Building with technology. Expressing through creativity.
+            </p>
+          </div>
+          <div className="flex items-center gap-2 border border-[#E50920]/30 px-4 py-2 self-start sm:self-auto">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E50920] animate-pulse" />
+            <span className="font-mono text-[9px] uppercase tracking-widest text-[#E50920]">OPEN TO OPPORTUNITIES</span>
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-neutral-500 dark:text-neutral-400">
-          <span>© {year} Vedant Kisan Lokhande · vedantlokhande.in</span>
-          <div className="flex gap-5">
-            <a
-              href={GITHUB_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#0F4CFF] transition-colors"
-            >
-              GitHub ↗
-            </a>
-            <a
-              href={LINKEDIN_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#0F4CFF] transition-colors"
-            >
-              LinkedIn ↗
-            </a>
-            <a
-              href={INSTAGRAM_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-[#0F4CFF] transition-colors"
-            >
-              Instagram ↗
-            </a>
-            <a
-              href={`mailto:${PORTFOLIO_DATA.personal.email}`}
-              className="hover:text-[#0F4CFF] transition-colors"
-            >
-              Email ↗
-            </a>
+        {/* Middle — nav + social */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-12 pb-12 border-b border-[#292929]">
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920] mb-5">NAVIGATION</div>
+            <div className="flex flex-col gap-3">
+              {NAV.map(link => (
+                <a
+                  key={link}
+                  href={NAV_HREFS[link]}
+                  className="text-sm text-[#999999] hover:text-[#E50920] transition-colors font-medium uppercase tracking-wider"
+                >
+                  {link}
+                </a>
+              ))}
+            </div>
           </div>
+
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920] mb-5">SOCIAL PROFILES</div>
+            <div className="flex flex-col gap-3">
+              {[
+                { label: 'GitHub', href: GITHUB_URL },
+                { label: 'LinkedIn', href: LINKEDIN_URL },
+                { label: 'Instagram', href: INSTAGRAM_URL },
+                { label: `Email: ${personal.email}`, href: `mailto:${personal.email}` },
+              ].map(s => (
+                <a
+                  key={s.label}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-[#999999] hover:text-[#E50920] transition-colors font-medium"
+                >
+                  {s.label} ↗
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920] mb-5">QUICK INFO</div>
+            <div className="space-y-3 text-sm text-[#999999]">
+              <div><span className="text-[#F5F5F5] font-semibold block">MSc Data Science</span>Parul University</div>
+              <div><span className="text-[#F5F5F5] font-semibold block">Hackathons</span>10+ participated</div>
+              <div><span className="text-[#F5F5F5] font-semibold block">Location</span>India 🇮🇳</div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom */}
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#999999] font-mono">
+          <span>© {year} Vedant Kisan Lokhande · vedantlokhande.in</span>
+          <span className="uppercase tracking-widest">ALL RIGHTS RESERVED</span>
         </div>
       </div>
     </footer>

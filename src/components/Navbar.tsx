@@ -1,5 +1,5 @@
+"use client";
 import { useState, useEffect } from 'react';
-import { Sun, Moon } from 'lucide-react';
 import { GITHUB_URL, LINKEDIN_URL } from '../data/portfolioData';
 
 interface NavbarProps {
@@ -7,140 +7,92 @@ interface NavbarProps {
   setDarkMode: (val: boolean | ((prev: boolean) => boolean)) => void;
 }
 
-export const Navbar = ({ darkMode, setDarkMode }: NavbarProps) => {
-  const [activeSection, setActiveSection] = useState('Home');
-  const [mobileOpen, setMobileOpen] = useState(false);
+const NAV_LINKS = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Projects', href: '#work' },
+  { name: 'Experience', href: '#leadership' },
+  { name: 'Achievements', href: '#achievements' },
+  { name: 'Skills', href: '#skills' },
+  { name: 'Contact', href: '#contact' },
+];
 
-  const navLinks = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Work', href: '#work' },
-    { name: 'Achievements', href: '#achievements' },
-    { name: 'Journey', href: '#journey' },
-    { name: 'Contact', href: '#contact' },
-  ];
+export const Navbar = ({ darkMode: _darkMode, setDarkMode: _setDarkMode }: NavbarProps) => {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [active, setActive] = useState('Home');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const y = window.scrollY;
-      if (y < 300) setActiveSection('Home');
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener('scroll', onScroll);
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
-    <header className="fixed top-4 left-0 right-0 z-50 px-4 sm:px-8 pointer-events-none">
-      <div className="max-w-[1320px] mx-auto flex items-center justify-between gap-4 pointer-events-auto">
-        {/* Left Brand Pill */}
-        <a
-          href="#home"
-          className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/65 dark:bg-black/55 backdrop-blur-xl border border-white/60 dark:border-white/15 shadow-sm text-xs font-semibold tracking-[0.14em] uppercase text-[#0A0A0A] dark:text-white"
-        >
-          <span className="w-2 h-2 rounded-full bg-[#0F4CFF]" />
-          <span>Vedant</span>
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled ? 'bg-[#080808]/95 backdrop-blur-xl border-b border-[#292929]' : 'bg-transparent'
+      }`}
+    >
+      <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-6 px-6 sm:px-10 h-16">
+
+        {/* Brand */}
+        <a href="#home" className="font-black text-sm uppercase tracking-widest text-[#F5F5F5] hover:text-[#E50920] transition-colors">
+          VEDANT LOKHANDE
         </a>
 
-        {/* Center Floating Glass Pill Nav (Reference Match) */}
-        <nav className="hidden lg:flex items-center gap-1 p-1.5 rounded-full bg-neutral-900/75 dark:bg-white/10 backdrop-blur-2xl border border-white/20 shadow-lg">
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.name;
-            return (
-              <a
-                key={link.name}
-                href={link.href}
-                onClick={() => setActiveSection(link.name)}
-                className={`px-4 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
-                  isActive
-                    ? 'bg-white text-[#0A0A0A] shadow-xs'
-                    : 'text-white/80 hover:text-white'
-                }`}
-              >
-                {link.name}
-              </a>
-            );
-          })}
+        {/* Desktop Nav */}
+        <nav className="hidden lg:flex items-center gap-1">
+          {NAV_LINKS.map(link => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={() => setActive(link.name)}
+              className={`px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-all ${
+                active === link.name
+                  ? 'text-[#E50920]'
+                  : 'text-[#999999] hover:text-[#F5F5F5]'
+              }`}
+            >
+              {link.name}
+            </a>
+          ))}
         </nav>
 
-        {/* Right Social & Theme Pills */}
-        <div className="hidden md:flex items-center gap-2">
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3.5 py-2 rounded-full bg-white/65 dark:bg-black/55 backdrop-blur-xl border border-white/60 dark:border-white/15 text-xs font-medium text-[#0A0A0A] dark:text-white hover:border-[#0F4CFF] hover:text-[#0F4CFF] transition-colors shadow-sm"
-          >
-            GitHub ↗
-          </a>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-3.5 py-2 rounded-full bg-white/65 dark:bg-black/55 backdrop-blur-xl border border-white/60 dark:border-white/15 text-xs font-medium text-[#0A0A0A] dark:text-white hover:border-[#0F4CFF] hover:text-[#0F4CFF] transition-colors shadow-sm"
-          >
-            LinkedIn ↗
-          </a>
-          <button
-            onClick={() => setDarkMode((p) => !p)}
-            aria-label="Toggle theme"
-            className="p-2 rounded-full bg-white/65 dark:bg-black/55 backdrop-blur-xl border border-white/60 dark:border-white/15 text-[#0A0A0A] dark:text-white hover:text-[#0F4CFF] transition-colors shadow-sm"
-          >
-            {darkMode ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
+        {/* Right — availability badge */}
+        <div className="hidden md:flex items-center gap-4">
+          <div className="flex items-center gap-2 border border-[#E50920]/30 px-3 py-1.5 rounded-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E50920] animate-pulse" />
+            <span className="text-[9px] font-bold uppercase tracking-widest text-[#E50920]">Open to Opportunities</span>
+          </div>
         </div>
 
-        {/* Mobile Controls */}
-        <div className="flex items-center gap-2 lg:hidden">
-          <button
-            onClick={() => setDarkMode((p) => !p)}
-            aria-label="Toggle theme"
-            className="p-2 rounded-full bg-white/70 dark:bg-black/60 backdrop-blur-xl border border-white/50 dark:border-white/15 text-[#0A0A0A] dark:text-white"
-          >
-            {darkMode ? <Sun size={15} /> : <Moon size={15} />}
-          </button>
-          <button
-            onClick={() => setMobileOpen(!mobileOpen)}
-            className="px-4 py-2 rounded-full bg-neutral-900/85 dark:bg-white/15 backdrop-blur-xl text-white text-xs font-medium tracking-wide"
-          >
-            {mobileOpen ? 'Close' : 'Menu'}
-          </button>
-        </div>
+        {/* Mobile */}
+        <button
+          onClick={() => setMobileOpen(!mobileOpen)}
+          className="lg:hidden text-xs font-bold uppercase tracking-widest text-[#F5F5F5] border border-[#292929] px-4 py-2"
+        >
+          {mobileOpen ? 'CLOSE' : 'MENU'}
+        </button>
       </div>
 
-      {/* Mobile Glass Drawer */}
+      {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="lg:hidden mt-3 max-w-[1320px] mx-auto rounded-3xl bg-white/85 dark:bg-[#111216]/90 backdrop-blur-2xl border border-white/60 dark:border-white/15 p-6 shadow-2xl pointer-events-auto">
-          <div className="flex flex-col gap-3">
-            {navLinks.map((link) => (
+        <div className="lg:hidden bg-[#080808] border-t border-[#292929] px-6 py-6">
+          <div className="flex flex-col gap-4">
+            {NAV_LINKS.map(link => (
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => {
-                  setActiveSection(link.name);
-                  setMobileOpen(false);
-                }}
-                className="text-sm font-medium text-[#0A0A0A] dark:text-white py-2 border-b border-black/5 dark:border-white/10"
+                onClick={() => { setActive(link.name); setMobileOpen(false); }}
+                className="text-sm font-bold uppercase tracking-widest text-[#999999] hover:text-[#E50920] py-2 border-b border-[#292929] transition-colors"
               >
                 {link.name}
               </a>
             ))}
-            <div className="flex gap-4 pt-2">
-              <a
-                href={GITHUB_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-medium text-[#0F4CFF]"
-              >
-                GitHub ↗
-              </a>
-              <a
-                href={LINKEDIN_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-xs font-medium text-[#0F4CFF]"
-              >
-                LinkedIn ↗
-              </a>
+            <div className="flex gap-6 pt-2">
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold uppercase tracking-widest text-[#E50920]">GitHub ↗</a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold uppercase tracking-widest text-[#E50920]">LinkedIn ↗</a>
             </div>
           </div>
         </div>

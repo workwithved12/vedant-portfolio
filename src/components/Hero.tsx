@@ -1,210 +1,199 @@
+"use client";
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { PORTFOLIO_DATA } from '../data/portfolioData';
 
-const HERO_GALLERY_PREVIEWS = [
-  {
-    id: 'portrait',
-    title: 'Vedant Lokhande',
-    tag: 'Portrait · 2026',
-    url: '/vedant-lokhande-og.jpg',
-  },
-  {
-    id: 'sih',
-    title: 'SIH 2026 Sprint',
-    tag: 'Parul University',
-    url: '/achievements/sih-2026-team.jpg',
-  },
-  {
-    id: 'mtw',
-    title: 'Mumbai Tech Week',
-    tag: 'Tech Summit',
-    url: '/achievements/mumbai-tech-week-1.jpg',
-  },
-  {
-    id: 'stage',
-    title: 'Gemini Stage Talk',
-    tag: 'Presentation',
-    url: '/achievements/speaking-stage-1.jpg',
-  },
-  {
-    id: 'recognition',
-    title: 'Stage Recognition',
-    tag: 'Community',
-    url: '/achievements/speaking-recognition.jpg',
-  },
+const GALLERY_IMAGES = [
+  { id: 'portrait', url: '/vedant-new-portrait.jpg', label: 'Vedant Lokhande', tag: 'Portrait · 2026' },
+  { id: 'mtw1', url: '/achievements/mumbai-tech-week-1.jpg', label: 'Mumbai Tech Week', tag: 'Tech Summit · 2025' },
+  { id: 'sih', url: '/achievements/sih-2026-event.jpg', label: 'SIH 2026', tag: 'Hackathon · Parul University' },
 ];
 
 export const Hero = () => {
-  const { personal } = PORTFOLIO_DATA;
-  const [selectedIndex, setSelectedIndex] = useState(0);
-  const activePreview = HERO_GALLERY_PREVIEWS[selectedIndex];
+  const [activeImg, setActiveImg] = useState(0);
 
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-gradient-to-b from-[#E7E7EB] via-[#F2F2F5] to-[#DCDCE2] dark:from-[#0C0D11] dark:via-[#14151C] dark:to-[#0A0B0E] flex items-center justify-center pt-24 pb-16 px-4 sm:px-8"
+      className="relative min-h-screen w-full overflow-hidden bg-[#080808] flex flex-col pt-16"
     >
-      {/* Top-right subtle signature */}
-      <div className="absolute top-20 right-8 hidden xl:block text-xs font-mono tracking-widest text-neutral-500 dark:text-neutral-400">
-        vedantlokhande.in
+      {/* Top meta bar */}
+      <div className="relative z-20 flex items-center justify-between px-6 sm:px-10 pt-4 pb-2">
+        <div>
+          <div className="text-[9px] font-bold uppercase tracking-[0.3em] text-[#E50920]">DATA SCIENCE STUDENT</div>
+          <div className="text-[9px] font-semibold uppercase tracking-[0.25em] text-[#999999] mt-0.5">AI & FULL-STACK DEVELOPER</div>
+        </div>
+        <div className="hidden sm:flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#E50920] animate-pulse" />
+          <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-[#E50920]">AVAILABLE FOR FREELANCE</span>
+        </div>
       </div>
 
-      {/* Full-Screen Dominant Background Portrait Behind the Glass Panel */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden">
-        <motion.img
-          initial={{ scale: 1.06, opacity: 0 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1, ease: 'easeOut' }}
-          src="/vedant-lokhande-og.jpg"
-          alt="Vedant Kisan Lokhande portrait"
-          className="h-[104vh] max-h-[1050px] w-auto max-w-none object-cover object-top select-none opacity-90 dark:opacity-55 drop-shadow-[0_30px_60px_rgba(0,0,0,0.22)]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#DCDCE2]/70 via-transparent to-[#E7E7EB]/40 dark:from-[#0A0B0E]/85 dark:via-transparent dark:to-[#0C0D11]/55" />
-      </div>
-
-      {/* Central Floating Glassmorphism Panel (Reference Match) */}
-      <motion.div
-        initial={{ opacity: 0, y: 28 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.75, ease: 'easeOut' }}
-        className="relative z-10 w-full max-w-[1160px] rounded-[30px] bg-white/40 dark:bg-black/45 backdrop-blur-2xl border border-white/65 dark:border-white/15 shadow-[0_32px_90px_-20px_rgba(0,0,0,0.25)] p-6 sm:p-10 md:p-12 overflow-hidden"
+      {/* Oversized background text */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 flex items-center justify-center select-none overflow-hidden"
       >
-        {/* Subtle Glass Specular Top Edge */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/80 to-transparent" />
+        <span
+          className="font-['Anton'] text-[25vw] font-black uppercase leading-none text-[#E50920]/10 whitespace-nowrap"
+          style={{ letterSpacing: '-0.03em' }}
+        >
+          VEDANT
+        </span>
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-          {/* LEFT SIDE: Typography + CTAs + Interactive Strip */}
-          <div className="lg:col-span-6 flex flex-col justify-between">
-            <div>
-              <p className="font-mono text-[11px] tracking-[0.26em] uppercase text-[#0F4CFF] dark:text-[#4D7CFF] font-semibold mb-3">
-                HELLO, I&apos;M VEDANT
-              </p>
+      {/* Main grid */}
+      <div className="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] gap-0 items-center px-6 sm:px-10 py-6 max-w-[1400px] mx-auto w-full">
 
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-[#0A0A0A] dark:text-white leading-[0.98] mb-3">
-                {personal.displayName}
-              </h1>
+        {/* LEFT — Typography */}
+        <motion.div
+          initial={{ opacity: 0, x: -40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col justify-center lg:pr-12"
+        >
+          <p className="font-mono text-[11px] tracking-[0.3em] uppercase text-[#999999] mb-4 italic">Hello, I'm</p>
 
-              <p className="text-lg sm:text-xl font-medium text-[#0A0A0A]/80 dark:text-white/85 mb-4">
-                Technology <span className="text-[#0F4CFF] dark:text-[#4D7CFF]">×</span> Creativity
-              </p>
+          <h1
+            className="font-['Anton'] uppercase text-[#F5F5F5] leading-[0.88] mb-5"
+            style={{ fontSize: 'clamp(3.5rem, 8vw, 7.5rem)', letterSpacing: '-0.02em' }}
+          >
+            VEDANT<br />
+            <span className="text-[#E50920]">LOKHANDE</span>
+          </h1>
 
-              <p className="text-sm sm:text-base text-neutral-700 dark:text-neutral-300 max-w-md leading-relaxed mb-7">
-                {personal.supportingLine} Exploring data science, artificial intelligence, and building through hackathons and communities.
-              </p>
+          <div className="w-12 h-0.5 bg-[#E50920] mb-5" />
 
-              {/* Action Pills */}
-              <div className="flex flex-wrap items-center gap-3 mb-9">
-                <a
-                  href="#work"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#0A0A0A] dark:bg-white text-white dark:text-[#0A0A0A] text-xs sm:text-sm font-medium hover:bg-[#0F4CFF] dark:hover:bg-[#0F4CFF] dark:hover:text-white transition-colors shadow-md"
-                >
-                  <span>Explore My Work</span>
-                  <ArrowUpRight size={15} />
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/75 dark:bg-white/10 backdrop-blur-md border border-white/70 dark:border-white/20 text-[#0A0A0A] dark:text-white text-xs sm:text-sm font-medium hover:border-[#0F4CFF] hover:text-[#0F4CFF] transition-colors"
-                >
-                  <span>Let&apos;s Connect</span>
-                </a>
-              </div>
+          <p className="text-[#999999] text-sm sm:text-base leading-relaxed max-w-sm mb-8">
+            I explore the intersection of technology, innovation and creativity. I enjoy building digital experiences, working on real-world challenges and turning ideas into practical solutions.
+          </p>
+
+          <div className="flex items-center gap-2 mb-10">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E50920] animate-pulse" />
+            <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-[#999999]">AVAILABLE WORLDWIDE</span>
+          </div>
+
+          {/* CTAs */}
+          <div className="flex flex-wrap gap-3">
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-[#E50920] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#C0071A] transition-colors"
+            >
+              EXPLORE MY WORK <ArrowUpRight size={14} />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2 px-6 py-3 border border-[#292929] text-[#F5F5F5] text-xs font-bold uppercase tracking-widest hover:border-[#E50920] hover:text-[#E50920] transition-colors"
+            >
+              LET'S CONNECT
+            </a>
+          </div>
+        </motion.div>
+
+        {/* CENTER — Portrait */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
+          className="relative flex justify-center items-end py-10 lg:py-0"
+        >
+          {/* Red glow behind portrait */}
+          <div className="absolute bottom-10 left-1/2 -translate-x-1/2 w-64 h-80 bg-[#E50920]/15 rounded-full blur-3xl" />
+
+          {/* Portrait */}
+          <div
+            className="relative overflow-hidden"
+            style={{ width: 'clamp(240px, 28vw, 360px)', aspectRatio: '3/4' }}
+          >
+            <img
+              src={GALLERY_IMAGES[activeImg].url}
+              alt="Vedant Lokhande"
+              className="w-full h-full object-cover object-top transition-all duration-700"
+            />
+            {/* Bottom gradient */}
+            <div className="absolute inset-0 bg-gradient-to-t from-[#080808] via-transparent to-transparent opacity-60" />
+            {/* Red left border */}
+            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#E50920]" />
+
+            {/* Image label */}
+            <div className="absolute bottom-4 left-4 right-4">
+              <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920]">{GALLERY_IMAGES[activeImg].tag}</div>
             </div>
+          </div>
 
-            {/* Bottom Interactive Photo Strip (Matches Reference) */}
-            <div className="inline-flex items-center gap-3 p-2 rounded-2xl bg-black/15 dark:bg-white/10 backdrop-blur-md border border-white/30 dark:border-white/10 self-start">
-              <div className="flex items-center gap-1.5">
-                {HERO_GALLERY_PREVIEWS.slice(0, 4).map((item, idx) => (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => setSelectedIndex(idx)}
-                    className={`w-10 h-10 rounded-xl overflow-hidden border transition-all ${
-                      selectedIndex === idx
-                        ? 'border-[#0F4CFF] scale-105'
-                        : 'border-white/40 opacity-80 hover:opacity-100'
-                    }`}
-                    aria-label={`Preview ${item.title}`}
-                  >
-                    <img
-                      src={item.url}
-                      alt={item.title}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-              <a
-                href="#journey"
-                className="px-3 text-xs font-medium text-[#0A0A0A] dark:text-white hover:text-[#0F4CFF] transition-colors whitespace-nowrap"
+          {/* Thumbnail selector */}
+          <div className="absolute right-0 top-1/2 -translate-y-1/2 hidden lg:flex flex-col gap-2"
+               style={{ right: 'calc(50% - clamp(130px, 15vw, 185px) - 56px)' }}>
+            {GALLERY_IMAGES.map((img, i) => (
+              <button
+                key={img.id}
+                onClick={() => setActiveImg(i)}
+                aria-label={img.label}
+                className={`w-10 h-10 overflow-hidden border-2 transition-all ${i === activeImg ? 'border-[#E50920] scale-110' : 'border-[#292929] opacity-60 hover:opacity-100'}`}
               >
-                View more →
-              </a>
-            </div>
+                <img src={img.url} alt={img.label} className="w-full h-full object-cover" />
+              </button>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* RIGHT — Stats panel */}
+        <motion.div
+          initial={{ opacity: 0, x: 40 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
+          className="hidden lg:flex flex-col gap-6 pl-12 border-l border-[#292929]"
+        >
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-[#999999] mb-1">Hackathons</div>
+            <div className="font-['Anton'] text-5xl text-[#E50920] leading-none">10+</div>
+            <div className="text-xs text-[#999999] mt-1 uppercase tracking-wider">Participated In</div>
           </div>
 
-          {/* RIGHT SIDE: Nested Translucent Visual Card + Vertical Thumbnail Selector */}
-          <div className="lg:col-span-6 flex items-center gap-4 justify-end">
-            {/* Nested Glass Showcase Card */}
-            <div className="relative flex-1 rounded-3xl bg-neutral-900/20 dark:bg-white/5 backdrop-blur-xl border border-white/50 dark:border-white/15 p-3 sm:p-4 shadow-xl">
-              <div className="relative aspect-[4/5] sm:aspect-[5/6] w-full overflow-hidden rounded-2xl bg-neutral-200 dark:bg-neutral-900">
-                <img
-                  src={activePreview.url}
-                  alt={activePreview.title}
-                  className="w-full h-full object-cover transition-all duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between text-white">
-                  <div>
-                    <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/75">
-                      {activePreview.tag}
-                    </div>
-                    <div className="text-base sm:text-lg font-semibold">
-                      {activePreview.title}
-                    </div>
-                  </div>
-                  <a
-                    href="#achievements"
-                    className="px-3 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-[11px] font-medium hover:bg-[#0F4CFF] hover:border-[#0F4CFF] transition-colors"
-                  >
-                    Details ↗
-                  </a>
-                </div>
-              </div>
-            </div>
+          <div className="w-full h-px bg-[#292929]" />
 
-            {/* Vertical Thumbnail Selector Stack (Matches Reference Right Edge) */}
-            <div className="hidden sm:flex flex-col gap-2.5">
-              {HERO_GALLERY_PREVIEWS.map((item, idx) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setSelectedIndex(idx)}
-                  aria-label={`Select ${item.title}`}
-                  className={`w-11 h-11 rounded-full overflow-hidden border-2 transition-all ${
-                    selectedIndex === idx
-                      ? 'border-[#0F4CFF] scale-110 shadow-md'
-                      : 'border-white/55 dark:border-white/20 opacity-75 hover:opacity-100'
-                  }`}
-                >
-                  <img
-                    src={item.url}
-                    alt={item.title}
-                    className="w-full h-full object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-[#999999] mb-2">Core Team</div>
+            <div className="text-[#F5F5F5] font-bold text-sm">SUNHACK 2025</div>
+            <div className="text-[#999999] text-xs mt-0.5">Tech Lead & Core Team</div>
           </div>
-        </div>
 
-        {/* Subtle Bottom Metadata Strip inside Glass Panel */}
-        <div className="mt-8 pt-4 border-t border-black/10 dark:border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-neutral-700 dark:text-neutral-300">
-          <span>© 2026 Vedant Kisan Lokhande</span>
-          <span>MSc Data Science · AI / GenAI Builder · Tech Lead</span>
+          <div className="w-full h-px bg-[#292929]" />
+
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-[#999999] mb-2">Event Leadership</div>
+            <div className="text-[#F5F5F5] font-bold text-sm">TechUdaan</div>
+            <div className="text-[#999999] text-xs mt-0.5">Event Head · Organising Team</div>
+          </div>
+
+          <div className="w-full h-px bg-[#292929]" />
+
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-[#999999] mb-2">Currently Pursuing</div>
+            <div className="text-[#F5F5F5] font-bold text-sm">MSc Data Science</div>
+            <div className="text-[#999999] text-xs mt-0.5">Parul University</div>
+          </div>
+
+          <div className="w-full h-px bg-[#292929]" />
+
+          <div>
+            <div className="font-mono text-[9px] uppercase tracking-widest text-[#999999] mb-2">Turning ideas into</div>
+            <p className="text-xs text-[#999999] italic leading-relaxed">
+              "powerful digital experiences."
+            </p>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* Bottom scroll band */}
+      <div className="relative z-20 border-t border-[#292929] px-6 sm:px-10 py-4 flex items-center justify-between max-w-[1400px] mx-auto w-full">
+        <div className="flex gap-8 text-[9px] font-mono uppercase tracking-widest text-[#999999]">
+          <span>SELECTED PROJECTS ↓</span>
+          <span className="hidden sm:block">EDUCATION &amp; SKILLS ↓</span>
+          <span className="hidden md:block">WORK PROCESS ↓</span>
         </div>
-      </motion.div>
+        <a href="#about" className="border border-[#292929] p-2 text-[#999999] hover:border-[#E50920] hover:text-[#E50920] transition-colors text-sm">↓</a>
+      </div>
     </section>
   );
 };

@@ -4,7 +4,7 @@
 // ==========================================
 export const GITHUB_URL = "https://github.com/workwithved12";
 export const LINKEDIN_URL = "https://www.linkedin.com/in/vedant-lokhande-ab190a351/";
-export const INSTAGRAM_URL = "https://www.instagram.com/";
+export const INSTAGRAM_URL = "https://www.instagram.com/itx_.vedant/";
 export const LOVABLE_PROJECT_URL = "https://lovable.dev/projects/9b3a25d4-9326-4111-bb8e-2ca061974f09";
 export const EMAIL_ADDRESS = "workwithved12@gmail.com";
 export const PHONE_NUMBER = "+91 8482922271";
