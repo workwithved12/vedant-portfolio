@@ -17,52 +17,42 @@ const ACHIEVEMENT_IMAGES = [
 
 export function AchievementsHeroBand() {
   return (
-    <section id="achievements" className="border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
+    <section id="achievements" className="bg-[#0A0A0A] text-white pt-16 md:pt-24 overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 md:px-12">
-
-        {/* Section Header */}
-        <div className="flex items-baseline gap-6 py-14 border-b border-[#E8E8E8] dark:border-[#1E1E1E]">
-          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#1A4BFF]">04</span>
-          <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-black tracking-tight text-[#0A0A0A] dark:text-white uppercase leading-none">
-            Achievements
-          </h2>
+        <div className="border-t border-white/20 pt-3 pb-10 flex flex-wrap justify-between items-center gap-4">
+          <span className="font-mono text-[11px] tracking-[0.25em] uppercase text-[#4D7CFF]">
+            04 · Achievements · Certifications · Events
+          </span>
+          <span className="font-mono text-xs text-white/50">Verified Proof</span>
         </div>
 
-        {/* Swiss Editorial Headline */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="py-14"
+          transition={{ duration: 0.55 }}
+          className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end pb-12"
         >
-          <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-[#9A9A9A] mb-6">
-            Certifications · Events · Recognition · Leadership
+          <div className="md:col-span-8">
+            <h2 className="font-display text-[clamp(3rem,8vw,7rem)] leading-[0.88] uppercase tracking-tight text-white">
+              PROOF OF <span className="text-[#0F4CFF]">WORK</span>
+            </h2>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-end">
-            <div className="md:col-span-8">
-              <div className="text-[clamp(5rem,15vw,12rem)] font-black leading-none tracking-tighter text-[#E8E8E8] dark:text-[#1E1E1E] select-none">
-                04
-              </div>
-            </div>
-            <div className="md:col-span-4">
-              <p className="text-sm text-[#6B6B6B] dark:text-[#9A9A9A] leading-relaxed">
-                A curated record of real achievements, certifications and professional experiences — documented with proof, presented with precision.
-              </p>
-            </div>
+          <div className="md:col-span-4">
+            <p className="text-xs md:text-sm text-white/65 leading-relaxed">
+              Official certificates, hackathon sprints, tech summits, and live stage presentations — documented with original photos.
+            </p>
           </div>
         </motion.div>
-
       </div>
 
-      {/* Cinematic Image Band — full width */}
+      {/* Cinematic Curved Image Band */}
       <motion.div
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        transition={{ duration: 0.9 }}
-        style={{ containerType: 'size', height: 'clamp(320px, 40vw, 540px)' }}
+        transition={{ duration: 0.8 }}
+        style={{ containerType: 'size', height: 'clamp(300px, 38vw, 500px)' }}
         className="w-full"
       >
         <TiltedGridHero
