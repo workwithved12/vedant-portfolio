@@ -1,39 +1,40 @@
 "use client";
 import { motion } from 'framer-motion';
 
+// Section 07 — Technical Skills (text grid only, zero images)
 const SKILL_CATEGORIES = [
   {
+    num: '01',
     label: 'PROGRAMMING & DEVELOPMENT',
     skills: ['Python', 'JavaScript', 'TypeScript', 'HTML', 'CSS', 'SQL'],
   },
   {
-    label: 'DATA & ANALYTICS',
-    skills: ['Data Science', 'Data Analysis', 'Power BI', 'Data Visualization', 'Pandas', 'NumPy', 'Matplotlib', 'Statistics'],
+    num: '02',
+    label: 'DATA SCIENCE & ANALYTICS',
+    skills: ['Data Analysis', 'Statistics', 'Data Visualization', 'Pandas', 'NumPy', 'Matplotlib', 'Power BI'],
   },
   {
+    num: '03',
     label: 'AI & EMERGING TECHNOLOGY',
-    skills: ['Machine Learning', 'Generative AI', 'AI Tools', 'Scikit-learn', 'Prompt Engineering', 'AI-powered Applications'],
+    skills: ['Machine Learning', 'Generative AI', 'Scikit-learn', 'Prompt Engineering', 'AI-powered Applications'],
   },
   {
-    label: 'DEVELOPMENT & FRAMEWORKS',
-    skills: ['React', 'Tailwind CSS', 'REST APIs', 'Responsive Design', 'Vite', 'Framer Motion'],
-  },
-  {
+    num: '04',
     label: 'TOOLS & PLATFORMS',
-    skills: ['Git', 'GitHub', 'Jupyter Notebook', 'Google Colab', 'VS Code'],
+    skills: ['Git', 'GitHub', 'Jupyter Notebook', 'Google Colab', 'VS Code', 'React', 'Tailwind CSS', 'Vite'],
   },
   {
+    num: '05',
     label: 'PROFESSIONAL SKILLS',
-    skills: ['Team Collaboration', 'Leadership', 'Event Management', 'Problem Solving', 'Communication'],
+    skills: ['Team Collaboration', 'Leadership', 'Event Management', 'Problem Solving', 'Technical Communication'],
   },
 ];
 
 export const TechnicalSkills = () => {
   return (
-    <section id="skills" className="py-24 md:py-32 px-6 sm:px-10 bg-[#080808] border-t border-[#292929]">
+    <section id="skills" className="py-24 md:py-32 px-6 sm:px-12 bg-[#111111] border-t border-[#292929]">
       <div className="max-w-[1400px] mx-auto">
 
-        {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -41,7 +42,7 @@ export const TechnicalSkills = () => {
           transition={{ duration: 0.5 }}
           className="mb-16 pb-6 border-b border-[#292929]"
         >
-          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— TECHNICAL SKILLS</div>
+          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— 07 / TECHNICAL SKILLS</div>
           <h2
             className="font-['Anton'] text-[#F5F5F5] leading-[0.92] uppercase"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', letterSpacing: '-0.02em' }}
@@ -51,27 +52,27 @@ export const TechnicalSkills = () => {
           </h2>
         </motion.div>
 
-        {/* Skills grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 divide-y divide-[#292929] md:divide-y-0 border border-[#292929]">
+        <div className="space-y-0 divide-y divide-[#292929] border border-[#292929]">
           {SKILL_CATEGORIES.map((cat, i) => (
             <motion.div
               key={cat.label}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, x: -16 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: i * 0.07 }}
-              className="p-7 border-b border-r border-[#292929] hover:bg-[#111111] transition-colors group"
+              transition={{ duration: 0.4, delay: i * 0.07 }}
+              className="group grid grid-cols-1 md:grid-cols-12 gap-6 px-7 py-7 hover:bg-[#080808] transition-colors"
             >
-              <div className="flex items-center gap-2 mb-5">
-                <span className="text-[#E50920] font-['Anton'] text-2xl leading-none">{String(i + 1).padStart(2, '0')}</span>
-                <div className="w-6 h-px bg-[#E50920]" />
+              <div className="md:col-span-1">
+                <div className="font-['Anton'] text-3xl text-[#E50920]/30 group-hover:text-[#E50920]/70 transition-colors leading-none">{cat.num}</div>
               </div>
-              <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920] mb-5">{cat.label}</div>
-              <div className="flex flex-wrap gap-2">
+              <div className="md:col-span-3">
+                <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920]">{cat.label}</div>
+              </div>
+              <div className="md:col-span-8 flex flex-wrap gap-2">
                 {cat.skills.map(s => (
                   <span
                     key={s}
-                    className="text-[11px] font-semibold uppercase tracking-wider border border-[#292929] text-[#999999] group-hover:border-[#E50920]/30 group-hover:text-[#F5F5F5] px-2.5 py-1.5 transition-colors"
+                    className="text-[11px] font-semibold uppercase tracking-wider border border-[#292929] text-[#999999] group-hover:border-[#E50920]/30 group-hover:text-[#F5F5F5] px-3 py-1.5 transition-colors"
                   >
                     {s}
                   </span>
@@ -81,19 +82,17 @@ export const TechnicalSkills = () => {
           ))}
         </div>
 
-        {/* Learning note */}
-        <motion.div
+        <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-10 border-l-2 border-[#E50920] pl-6"
+          className="mt-8 text-[#999999] text-xs leading-relaxed border-l-2 border-[#E50920] pl-5"
         >
-          <p className="text-[#999999] text-sm leading-relaxed">
-            <span className="text-[#F5F5F5] font-semibold">Always learning.</span>{' '}
-            Continuously expanding skills through online courses, hackathon challenges, and hands-on projects. Latest focus: Generative AI, Power BI, and advanced Python for data science.
-          </p>
-        </motion.div>
+          <span className="text-[#F5F5F5] font-semibold">Always learning.</span>{' '}
+          Continuously expanding capabilities through online courses, hackathon participation and hands-on project work.
+          Current focus areas: Generative AI applications, Power BI analytics, and advanced Python for data science.
+        </motion.p>
       </div>
     </section>
   );

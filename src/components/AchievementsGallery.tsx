@@ -1,53 +1,62 @@
 "use client";
+import { motion } from 'framer-motion';
+
+// Achievements + Certifications — combined, certificates shown with large previews
+// No portrait here. Event photos only where genuinely needed (SIH event).
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { PORTFOLIO_DATA } from '../data/portfolioData';
 import { ImageLightbox } from './ImageLightbox';
 import type { LightboxImage } from './ImageLightbox';
-import type { GalleryMedia } from '../data/portfolioData';
 
-type FilterKey = 'ALL' | 'HACKATHONS' | 'CERTIFICATIONS' | 'EVENTS' | 'SPEAKING';
-
-const FILTERS: { key: FilterKey; label: string }[] = [
-  { key: 'ALL', label: 'ALL' },
-  { key: 'HACKATHONS', label: 'HACKATHONS' },
-  { key: 'CERTIFICATIONS', label: 'CERTIFICATIONS' },
-  { key: 'EVENTS', label: 'TECH EVENTS' },
-  { key: 'SPEAKING', label: 'SPEAKING' },
+const ACHIEVEMENTS = [
+  {
+    num: '01',
+    category: 'HACKATHONS & COMPETITIONS',
+    title: 'Smart India Hackathon 2026',
+    subtitle: 'Institute-Level Internal Selection Round — Parul University',
+    issuer: 'Parul University / Smart India Hackathon 2026',
+    year: '2026',
+    desc: 'Participated in the Smart India Hackathon 2026 Institute-Level Internal Selection Round hosted at Parul University. Collaborated with a competitive team to prototype and present technical solutions under national competition standards.',
+    highlights: [
+      'Institute-Level Internal Selection Round',
+      'Participation certificate awarded',
+      'Problem-solving and rapid MVP prototyping under time constraints',
+      'Teamwork and technical communication skills demonstrated',
+    ],
+    certImage: '/achievements/sih-2026-certificate.jpg',
+    certAlt: 'SIH 2026 Participation Certificate',
+    eventImages: [
+      { url: '/achievements/sih-2026-event.jpg', caption: 'SIH 2026 — Event at Parul University', alt: 'SIH 2026 event' },
+    ] as LightboxImage[],
+  },
+  {
+    num: '02',
+    category: 'CERTIFICATIONS',
+    title: 'Power BI for Beginners',
+    subtitle: 'Course Completion Certificate — Simplilearn SkillUp, powered by Microsoft',
+    issuer: 'Simplilearn SkillUp',
+    poweredBy: 'Microsoft',
+    year: '21 November 2026',
+    certCode: '11064082',
+    desc: 'Completed the Power BI for Beginners course through Simplilearn SkillUp, powered by Microsoft. Covered business intelligence fundamentals, data modelling, DAX queries, and visual analytics and dashboard design.',
+    highlights: [
+      'Business intelligence fundamentals',
+      'Data modelling and DAX queries',
+      'Interactive dashboard and report design',
+      'Issued by Simplilearn SkillUp — a Microsoft-powered learning platform',
+    ],
+    note: 'Note: This is a Simplilearn SkillUp course completion certificate (powered by Microsoft), not an official Microsoft certification.',
+    certImage: '/achievements/power-bi-certificate.jpg',
+    certAlt: 'Power BI Certificate from Simplilearn SkillUp',
+    eventImages: [] as LightboxImage[],
+  },
 ];
 
-const categoryMap: Record<string, FilterKey> = {
-  'Hackathons & Competitions': 'HACKATHONS',
-  Certifications: 'CERTIFICATIONS',
-  'Tech Events & Summits': 'EVENTS',
-  'Speaking & Recognition': 'SPEAKING',
-};
-
-function mediaToLightbox(media: GalleryMedia[], category: string, date: string, organization: string): LightboxImage[] {
-  return media.map(m => ({
-    url: m.url, caption: m.caption, alt: m.alt,
-    category, date, organization, isCertificate: m.isCertificate,
-  }));
-}
-
 export const AchievementsGallery = () => {
-  const { achievementsAndExperiences } = PORTFOLIO_DATA;
-  const [activeFilter, setActiveFilter] = useState<FilterKey>('ALL');
   const [lightboxImages, setLightboxImages] = useState<LightboxImage[] | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
-  const photoBackedItems = achievementsAndExperiences.filter(item => item.id !== 'sunhacks-2025-leadership');
-  const filtered = activeFilter === 'ALL'
-    ? photoBackedItems
-    : photoBackedItems.filter(a => categoryMap[a.category] === activeFilter);
-
-  const openLightbox = (media: GalleryMedia[], index: number, category: string, date: string, organization: string) => {
-    setLightboxImages(mediaToLightbox(media, category, date, organization));
-    setLightboxIndex(index);
-  };
-
   return (
-    <section id="achievements" className="py-24 md:py-32 px-6 sm:px-10 bg-[#111111] border-t border-[#292929]">
+    <section id="achievements" className="py-24 md:py-32 px-6 sm:px-12 bg-[#111111] border-t border-[#292929]">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Header */}
@@ -56,9 +65,9 @@ export const AchievementsGallery = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-12 pb-6 border-b border-[#292929]"
+          className="mb-16 pb-6 border-b border-[#292929]"
         >
-          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— ACHIEVEMENTS & CERTIFICATIONS</div>
+          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— 05 / ACHIEVEMENTS & CERTIFICATIONS</div>
           <h2
             className="font-['Anton'] text-[#F5F5F5] leading-[0.92] uppercase"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', letterSpacing: '-0.02em' }}
@@ -68,139 +77,126 @@ export const AchievementsGallery = () => {
           </h2>
         </motion.div>
 
-        {/* Filter Bar */}
-        <div className="flex flex-wrap items-center gap-4 mb-14">
-          {FILTERS.map(f => {
-            const isActive = activeFilter === f.key;
-            return (
-              <button
-                key={f.key}
-                onClick={() => setActiveFilter(f.key)}
-                className={`text-[10px] font-bold uppercase tracking-widest px-4 py-2 border transition-all ${
-                  isActive
-                    ? 'border-[#E50920] text-[#E50920] bg-[#E50920]/10'
-                    : 'border-[#292929] text-[#999999] hover:border-[#999999] hover:text-[#F5F5F5]'
-                }`}
-              >
-                {f.label}
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Items */}
-        <AnimatePresence mode="popLayout">
-          <div className="space-y-20">
-            {filtered.map((item, idx) => {
-              const isEven = idx % 2 === 0;
-              const primaryMedia = item.media[0];
-              return (
-                <motion.article
-                  key={item.id}
-                  initial={{ opacity: 0, y: 24 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0 }}
-                  transition={{ duration: 0.45 }}
-                  className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center"
+        <div className="space-y-16">
+          {ACHIEVEMENTS.map((item, idx) => (
+            <motion.article
+              key={item.num}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5 }}
+              className={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-start ${idx % 2 !== 0 ? '' : ''}`}
+            >
+              {/* Certificate preview — large and prominent */}
+              <div className={idx % 2 !== 0 ? 'lg:order-2' : ''}>
+                <button
+                  className="relative w-full aspect-[16/11] overflow-hidden border border-[#292929] hover:border-[#E50920]/40 transition-colors group block"
+                  onClick={() => {
+                    const imgs: LightboxImage[] = [
+                      { url: item.certImage, caption: item.subtitle, alt: item.certAlt, isCertificate: true, organization: item.issuer, date: item.year, category: item.category },
+                      ...item.eventImages,
+                    ];
+                    setLightboxImages(imgs);
+                    setLightboxIndex(0);
+                  }}
+                  aria-label={`View ${item.title} certificate`}
                 >
-                  {/* Image side */}
-                  <div className={isEven ? '' : 'lg:order-2'}>
-                    <div
-                      className="relative group overflow-hidden aspect-[16/11] cursor-pointer border border-[#292929] hover:border-[#E50920]/40 transition-colors"
-                      onClick={() => primaryMedia && openLightbox(item.media, 0, item.category, item.date, item.organization)}
-                    >
-                      {primaryMedia && (
-                        <>
-                          <img src={primaryMedia.url} alt={primaryMedia.alt} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
-                          <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition-colors" />
-                          <div className="absolute top-4 left-4">
-                            <span className="text-[9px] font-bold uppercase tracking-widest bg-[#E50920] text-white px-2 py-1">
-                              {item.category}
-                            </span>
-                          </div>
-                          {item.media.length > 1 && (
-                            <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                              <span className="text-[10px] font-bold uppercase tracking-widest bg-black/80 text-[#E50920] border border-[#E50920]/30 px-3 py-1.5">
-                                +{item.media.length - 1} More →
-                              </span>
-                            </div>
-                          )}
-                        </>
-                      )}
-                    </div>
-
-                    {/* Additional thumbnails */}
-                    {item.media.length > 1 && (
-                      <div className="grid grid-cols-4 gap-2 mt-2">
-                        {item.media.slice(1, 5).map((m, mi) => (
-                          <button
-                            key={m.id}
-                            onClick={() => openLightbox(item.media, mi + 1, item.category, item.date, item.organization)}
-                            className="aspect-square overflow-hidden border border-[#292929] hover:border-[#E50920] transition-colors group/t"
-                          >
-                            <img src={m.url} alt={m.alt} className="w-full h-full object-cover group-hover/t:scale-110 transition-transform" />
-                          </button>
-                        ))}
-                      </div>
-                    )}
+                  <img
+                    src={item.certImage}
+                    alt={item.certAlt}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors" />
+                  <div className="absolute top-4 left-4">
+                    <span className="text-[9px] font-bold uppercase tracking-widest bg-[#E50920] text-white px-2 py-1">{item.category}</span>
                   </div>
-
-                  {/* Text side */}
-                  <div className={isEven ? '' : 'lg:order-1'}>
-                    <div className="flex items-center gap-3 mb-4">
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-[#E50920]">{item.date}</span>
-                      <span className="text-[#292929]">·</span>
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999]">{item.organization}</span>
-                    </div>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-[#F5F5F5] leading-tight mb-2">{item.title}</h3>
-                    <p className="text-[#E50920] text-sm font-semibold mb-5">{item.subtitle}</p>
-                    <p className="text-[#999999] text-sm leading-relaxed mb-5">{item.description}</p>
-
-                    {item.keyHighlights.length > 0 && (
-                      <ul className="space-y-2 mb-6">
-                        {item.keyHighlights.map((h, hi) => (
-                          <li key={hi} className="flex items-start gap-3 text-sm text-[#999999]">
-                            <span className="text-[#E50920] mt-1 shrink-0">+</span> {h}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-
-                    {item.certificateDetails && (
-                      <div className="border border-[#292929] p-5 mb-5">
-                        <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920] mb-3">CERTIFICATE DETAILS</div>
-                        <div className="text-[#F5F5F5] font-bold text-sm mb-1">{item.certificateDetails.courseName}</div>
-                        <div className="text-[#999999] text-xs">
-                          Issued by: {item.certificateDetails.issuer}
-                          {item.certificateDetails.poweredBy && ` · Powered by ${item.certificateDetails.poweredBy}`}
-                        </div>
-                        <div className="text-[#999999] text-xs mt-0.5">Completed: {item.certificateDetails.completionDate}</div>
-                        {item.certificateDetails.certificateId && (
-                          <div className="font-mono text-[10px] text-[#999999] mt-0.5">Code: {item.certificateDetails.certificateId}</div>
-                        )}
-                      </div>
-                    )}
-
-                    {item.media.length > 0 && (
-                      <button
-                        onClick={() => openLightbox(item.media, 0, item.category, item.date, item.organization)}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50920] border-b border-[#E50920] pb-0.5 hover:gap-3 transition-all"
-                      >
-                        VIEW PHOTOS →
-                      </button>
-                    )}
+                  <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="text-[10px] font-bold uppercase tracking-widest bg-black/85 text-[#E50920] border border-[#E50920]/30 px-3 py-1.5">View Full Certificate →</span>
                   </div>
-                </motion.article>
-              );
-            })}
-          </div>
-        </AnimatePresence>
+                </button>
 
-        {filtered.length === 0 && (
-          <div className="text-center py-16 text-[#999999] font-mono text-xs uppercase tracking-widest">
-            No items for this filter.
-          </div>
-        )}
+                {/* Small event thumbnail only if SIH (genuinely useful) */}
+                {item.eventImages.length > 0 && (
+                  <button
+                    className="mt-2 w-full aspect-[21/8] overflow-hidden border border-[#292929] hover:border-[#E50920]/40 transition-colors group/ev block"
+                    onClick={() => {
+                      const imgs: LightboxImage[] = [
+                        { url: item.certImage, caption: item.subtitle, alt: item.certAlt, isCertificate: true, organization: item.issuer, date: item.year, category: item.category },
+                        ...item.eventImages,
+                      ];
+                      setLightboxImages(imgs);
+                      setLightboxIndex(1);
+                    }}
+                    aria-label="View event photo"
+                  >
+                    <img src={item.eventImages[0].url} alt={item.eventImages[0].alt} className="w-full h-full object-cover group-hover/ev:scale-[1.03] transition-transform duration-700" />
+                  </button>
+                )}
+              </div>
+
+              {/* Details */}
+              <div className={idx % 2 !== 0 ? 'lg:order-1' : ''}>
+                <div className="font-['Anton'] text-5xl text-[#E50920]/25 leading-none mb-5">{item.num}</div>
+
+                <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920] mb-3">{item.category}</div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#F5F5F5] mb-2 leading-tight">{item.title}</h3>
+                <p className="text-[#E50920] text-sm font-semibold mb-5">{item.subtitle}</p>
+
+                {/* Meta panel */}
+                <div className="border border-[#292929] p-5 mb-5 space-y-2.5">
+                  <div className="flex gap-4">
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999] min-w-[90px]">Issuer</span>
+                    <span className="text-[#F5F5F5] text-sm font-semibold">{item.issuer}</span>
+                  </div>
+                  {'poweredBy' in item && (
+                    <div className="flex gap-4">
+                      <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999] min-w-[90px]">Powered by</span>
+                      <span className="text-[#F5F5F5] text-sm font-semibold">{(item as typeof ACHIEVEMENTS[1]).poweredBy}</span>
+                    </div>
+                  )}
+                  <div className="flex gap-4">
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999] min-w-[90px]">Date</span>
+                    <span className="text-[#F5F5F5] text-sm font-semibold">{item.year}</span>
+                  </div>
+                  {'certCode' in item && (item as typeof ACHIEVEMENTS[1]).certCode && (
+                    <div className="flex gap-4">
+                      <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999] min-w-[90px]">Code</span>
+                      <span className="font-mono text-[#F5F5F5] text-sm">{(item as typeof ACHIEVEMENTS[1]).certCode}</span>
+                    </div>
+                  )}
+                </div>
+
+                <p className="text-[#999999] text-sm leading-relaxed mb-5">{item.desc}</p>
+
+                <ul className="space-y-2 mb-5">
+                  {item.highlights.map((h, hi) => (
+                    <li key={hi} className="flex items-start gap-3 text-sm text-[#999999]">
+                      <span className="text-[#E50920] mt-1 shrink-0">+</span> {h}
+                    </li>
+                  ))}
+                </ul>
+
+                {'note' in item && item.note && (
+                  <p className="text-[#999999]/55 text-xs italic leading-relaxed mb-5">{item.note}</p>
+                )}
+
+                <button
+                  onClick={() => {
+                    const imgs: LightboxImage[] = [
+                      { url: item.certImage, caption: item.subtitle, alt: item.certAlt, isCertificate: true, organization: item.issuer, date: item.year, category: item.category },
+                      ...item.eventImages,
+                    ];
+                    setLightboxImages(imgs);
+                    setLightboxIndex(0);
+                  }}
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50920] border-b border-[#E50920] pb-0.5 hover:gap-3 transition-all"
+                >
+                  VIEW CERTIFICATE →
+                </button>
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
 
       {lightboxImages && (

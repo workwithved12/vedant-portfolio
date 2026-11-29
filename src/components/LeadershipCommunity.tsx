@@ -57,7 +57,7 @@ export const LeadershipCommunity = () => {
           transition={{ duration: 0.5 }}
           className="mb-16 pb-6 border-b border-[#292929]"
         >
-          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— EXPERIENCE & LEADERSHIP</div>
+          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— 04 / EXPERIENCE & LEADERSHIP</div>
           <h2
             className="font-['Anton'] text-[#F5F5F5] leading-[0.92] uppercase"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', letterSpacing: '-0.02em' }}
