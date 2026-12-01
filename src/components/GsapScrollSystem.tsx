@@ -63,7 +63,7 @@ export const GsapScrollSystem = () => {
 
       // 4. Subtle Parallax Lift on Cards & Grid Blocks on Every Scroll
       gsap.utils
-        .toArray<HTMLElement>('main section p, main section form, main section .divide-y > div')
+        .toArray<HTMLElement>('main section:not(#achievements) p, main section form, main section .divide-y > div')
         .forEach((item) => {
           gsap.fromTo(
             item,

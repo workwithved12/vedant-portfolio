@@ -19,6 +19,8 @@ export interface WorksWheelProps
   label?: string;
   /** Label on the card's hover affordance. Omit to drop it. */
   action?: string;
+  /** Optional click handler when a card without href is clicked. */
+  onItemClick?: (index: number, item: WorksWheelItem) => void;
 }
 
 const CARD_H = 0.38;
@@ -33,9 +35,7 @@ const TITLE = 0.124;
 const INDEX = 0.04;
 const CULL = 1.6;
 
-const WHEEL_UNITS = 900;
 const DRAG_UNITS = 420;
-const SETTLE = 140;
 const EASE = 0.12;
 
 const clamp = (v: number, lo: number, hi: number) =>
@@ -68,6 +68,7 @@ export function WorksWheel({
   items,
   label = "Proof '26",
   action = "View",
+  onItemClick,
   className,
   ...props
 }: WorksWheelProps) {
@@ -183,25 +184,31 @@ export function WorksWheel({
   );
 
   const drag = React.useRef<number | null>(null);
-  const settling = React.useRef(0);
+  const manualOverride = React.useRef(false);
 
   React.useEffect(() => {
     const el = stageRef.current;
     if (!el) return;
-    const onWheel = (event: WheelEvent) => {
-      const next = target.current + event.deltaY / WHEEL_UNITS;
-      if (next > 0 && next < last + 1) event.preventDefault();
-      to(next);
-      window.clearTimeout(settling.current);
-      settling.current = window.setTimeout(
-        () => to(Math.round(target.current)),
-        SETTLE,
-      );
+
+    const updateFromScroll = () => {
+      if (manualOverride.current) return;
+      const rect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 1;
+      const totalTravel = vh + rect.height;
+      const raw = (vh * 0.88 - rect.top) / (totalTravel * 0.72);
+      const progress = clamp(raw, 0, 1);
+      to(progress * (last + 1));
     };
-    el.addEventListener("wheel", onWheel, { passive: false });
+
+    const onScroll = () => {
+      manualOverride.current = false;
+      updateFromScroll();
+    };
+
+    updateFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
-      el.removeEventListener("wheel", onWheel);
-      window.clearTimeout(settling.current);
+      window.removeEventListener("scroll", onScroll);
     };
   }, [to, last]);
 
@@ -209,7 +216,7 @@ export function WorksWheel({
     <section
       aria-label={label}
       className={cn(
-        "bg-[#0A0A0A] text-white relative h-full min-h-[24rem] w-full overflow-hidden select-none",
+        "bg-[#0D0D0D] text-[#F2F2F2] relative h-full min-h-[26rem] w-full overflow-hidden select-none border border-[#262626]",
         className,
       )}
       {...props}
@@ -220,10 +227,11 @@ export function WorksWheel({
         role="listbox"
         aria-label={label}
         aria-activedescendant={`works-wheel-${active}`}
-        className="focus-visible:outline-white absolute inset-0 cursor-grab touch-pan-x outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
+        className="focus-visible:outline-[#F2F2F2] absolute inset-0 cursor-grab touch-pan-y outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 active:cursor-grabbing"
         style={{ perspective: `${metrics.depth}px` }}
         onPointerDown={(event) => {
           drag.current = event.clientY;
+          manualOverride.current = true;
           event.currentTarget.setPointerCapture(event.pointerId);
         }}
         onPointerMove={(event) => {
@@ -236,6 +244,7 @@ export function WorksWheel({
           if (target.current > 1) to(Math.round(target.current));
         }}
         onKeyDown={(event) => {
+          manualOverride.current = true;
           if (event.key === "ArrowDown") to(Math.round(target.current) + 1);
           else if (event.key === "ArrowUp") to(Math.round(target.current) - 1);
           else return;
@@ -247,18 +256,24 @@ export function WorksWheel({
           className="absolute top-1/2 left-1/2 [transform-style:preserve-3d]"
         >
           {items.map((item, i) => {
-            const Tag = (item.href ? "a" : "div") as "a";
+            const Tag = (item.href ? "a" : "button") as "a";
             return (
-              <React.Fragment key={item.title}>
+              <React.Fragment key={`${item.title}-${i}`}>
                 <Tag
                   id={`works-wheel-${i}`}
                   role="option"
                   aria-selected={i === active}
                   href={item.href}
+                  type={item.href ? undefined : "button"}
+                  onClick={() => {
+                    if (!item.href && onItemClick) {
+                      onItemClick(i, item);
+                    }
+                  }}
                   ref={(node: HTMLElement | null) => {
                     cardRefs.current[i] = node;
                   }}
-                  className="group absolute [backface-visibility:hidden]"
+                  className="group absolute [backface-visibility:hidden] text-left"
                   style={{
                     width: metrics.cardW,
                     height: metrics.cardH,
@@ -266,15 +281,15 @@ export function WorksWheel({
                     marginTop: -metrics.cardH / 2,
                   }}
                 >
-                  <span className="bg-[#141414] border border-white/15 relative block size-full overflow-hidden rounded-lg shadow-[0_18px_40px_-18px_rgba(15,76,255,0.35)]">
+                  <span className="bg-[#141414] border border-white/20 relative block size-full overflow-hidden rounded-sm shadow-[0_18px_40px_-18px_rgba(255,255,255,0.12)]">
                     <img
                       src={item.image}
                       alt={item.title}
                       draggable={false}
                       className="size-full object-cover"
                     />
-                    {action && item.href ? (
-                      <span className="bg-[#0F4CFF] text-white pointer-events-none absolute right-3 bottom-3 flex translate-y-1 items-center gap-1 rounded-full px-2.5 py-1 text-[0.7rem] font-mono uppercase opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
+                    {action && (item.href || onItemClick) ? (
+                      <span className="bg-[#F2F2F2] text-[#0D0D0D] pointer-events-none absolute right-3 bottom-3 flex translate-y-1 items-center gap-1 px-2.5 py-1 text-[0.7rem] font-mono font-bold uppercase opacity-0 transition group-hover:translate-y-0 group-hover:opacity-100">
                         <svg
                           viewBox="0 0 12 12"
                           className="size-2.5"
@@ -300,33 +315,43 @@ export function WorksWheel({
         </div>
       </div>
 
+      <div className="pointer-events-none absolute top-4 left-5 z-10 flex items-center gap-2">
+        <span className="w-1.5 h-1.5 rounded-full bg-[#F2F2F2] animate-pulse" />
+        <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#8E8E8E]">
+          21ST ARCHIVE · SCROLL OR CLICK TO INSPECT
+        </span>
+      </div>
+
       <div
         ref={labelRef}
-        className="pointer-events-none absolute inset-0 grid place-items-center font-display uppercase tracking-tight text-white"
+        className="pointer-events-none absolute inset-0 grid place-items-center font-display uppercase tracking-tight text-[#F2F2F2]"
         style={{ fontSize: metrics.title }}
       >
         {label}
       </div>
       <div
         ref={titleRef}
-        className="pointer-events-none absolute top-1/2 left-[6%] -translate-y-1/2 font-display uppercase tracking-tight text-white opacity-0 max-w-[26%]"
+        className="pointer-events-none absolute top-1/2 left-[5%] -translate-y-1/2 font-display uppercase tracking-tight text-[#F2F2F2] opacity-0 max-w-[26%]"
         style={{ fontSize: metrics.title }}
       >
         {items[active]?.title}
       </div>
 
       <ol
-        className="text-white/45 absolute top-[7.5%] right-[2.5%] text-right leading-[1.75] font-mono"
+        className="text-white/40 absolute top-[7.5%] right-[2.5%] text-right leading-[1.7] font-mono"
         style={{ fontSize: metrics.index }}
       >
         {items.map((item, i) => (
-          <li key={item.title}>
+          <li key={`${item.title}-idx-${i}`}>
             <button
               type="button"
-              onClick={() => to(i + 1)}
+              onClick={() => {
+                manualOverride.current = true;
+                to(i + 1);
+              }}
               className={cn(
-                "focus-visible:outline-white cursor-pointer transition-colors outline-none focus-visible:outline-1 hover:text-white",
-                i === active && "text-[#4D7CFF] font-medium",
+                "focus-visible:outline-[#F2F2F2] cursor-pointer transition-colors outline-none focus-visible:outline-1 hover:text-[#F2F2F2]",
+                i === active && "text-[#F2F2F2] font-bold underline underline-offset-4",
               )}
             >
               {item.title}
