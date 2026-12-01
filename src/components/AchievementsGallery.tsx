@@ -5,7 +5,6 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowUpRight, Images } from 'lucide-react';
 import { ImageLightbox } from './ImageLightbox';
 import type { LightboxImage } from './ImageLightbox';
-import { CardHandGallery, type FanCardItem } from './ui/card-hand-gallery';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -264,79 +263,6 @@ const ACHIEVEMENT_CARDS: AchievementCard[] = [
   },
 ];
 
-const ALL_ARCHIVE_IMAGES: LightboxImage[] = [
-  { url: '/achievements/sih-2026-certificate.jpg', caption: 'SIH 2026 Participation Certificate', alt: 'SIH 2026 Participation Certificate', isCertificate: true, organization: 'Parul University', date: '2026', category: 'Hackathons' },
-  { url: '/achievements/sih-2026-team.jpg', caption: 'SIH 2026 Team Sprint', alt: 'SIH 2026 Engineering Team Sprint', organization: 'Parul University', date: '2026', category: 'Hackathons' },
-  { url: '/achievements/sih-2026-event.jpg', caption: 'SIH 2026 Arena & Pitch', alt: 'SIH 2026 Event at Parul University', organization: 'Parul University', date: '2026', category: 'Hackathons' },
-  { url: '/achievements/power-bi-certificate.jpg', caption: 'Power BI for Beginners Certificate', alt: 'Power BI Certificate — Simplilearn SkillUp', isCertificate: true, organization: 'Simplilearn SkillUp · Microsoft', date: '21 Nov 2026', category: 'Certifications' },
-  { url: '/achievements/mumbai-tech-week-1.jpg', caption: 'Mumbai Tech Week Keynotes', alt: 'Mumbai Tech Week Keynotes & Networking', organization: 'Mumbai Tech Week', date: '2025', category: 'Tech Summit' },
-  { url: '/achievements/mumbai-tech-week-team.jpg', caption: 'Mumbai Tech Week Team', alt: 'Mumbai Tech Week Builder Team', organization: 'Mumbai Tech Week', date: '2025', category: 'Tech Summit' },
-  { url: '/achievements/mumbai-tech-week-2.jpg', caption: 'Mumbai Tech Week Stage', alt: 'Mumbai Tech Week Stage Wall', organization: 'Mumbai Tech Week', date: '2025', category: 'Tech Summit' },
-  { url: '/achievements/mumbai-tech-week-3.jpg', caption: 'Mumbai Tech Week Partners', alt: 'Mumbai Tech Week Partner Wall', organization: 'Mumbai Tech Week', date: '2025', category: 'Tech Summit' },
-  { url: '/achievements/speaking-stage-1.jpg', caption: 'Stage Technical Demo', alt: 'Live Stage Technical Presentation', organization: 'Tech Community', date: '2024–2026', category: 'Speaking' },
-  { url: '/achievements/speaking-recognition.jpg', caption: 'Stage Recognition', alt: 'Community Recognition on Stage', organization: 'Tech Community', date: '2024–2026', category: 'Speaking' },
-  { url: '/achievements/speaking-group.jpg', caption: 'Stage Group Photo', alt: 'Stage Group & Certificate Presentation', organization: 'Tech Community', date: '2024–2026', category: 'Speaking' },
-];
-
-const FAN_CARDS: FanCardItem[] = [
-  {
-    id: 'sih-2026-cert',
-    src: '/achievements/sih-2026-certificate.jpg',
-    title: 'SIH 2026 Certificate',
-    description:
-      'Smart India Hackathon 2026 Institute-Level Internal Selection Round participation certificate awarded at Parul University.',
-    fit: 'contain',
-  },
-  {
-    id: 'sih-2026-team',
-    src: '/achievements/sih-2026-team.jpg',
-    title: 'SIH 2026 Team Sprint',
-    description:
-      'Rapid MVP scoping, collaborative coding, and live architecture build during the Parul University hackathon round.',
-    fit: 'cover',
-  },
-  {
-    id: 'power-bi-cert',
-    src: '/achievements/power-bi-certificate.jpg',
-    title: 'Power BI Certification',
-    description:
-      'Power BI for Beginners course completion via Simplilearn SkillUp, powered by Microsoft (Certificate Code: 11064082).',
-    fit: 'contain',
-  },
-  {
-    id: 'mumbai-tech-week',
-    src: '/achievements/mumbai-tech-week-1.jpg',
-    title: 'Mumbai Tech Week',
-    description:
-      'Keynote sessions and in-person networking with startup founders, AI engineers, and builder communities.',
-    fit: 'cover',
-  },
-  {
-    id: 'mtw-team',
-    src: '/achievements/mumbai-tech-week-team.jpg',
-    title: 'Builder Community',
-    description:
-      'Team meetup and peer technical exchange on site at Mumbai Tech Week.',
-    fit: 'cover',
-  },
-  {
-    id: 'speaking-stage',
-    src: '/achievements/speaking-stage-1.jpg',
-    title: 'Stage Presentations',
-    description:
-      'Delivering live technical demos and system walkthroughs across university summits and competition stages.',
-    fit: 'cover',
-  },
-  {
-    id: 'speaking-recognition',
-    src: '/achievements/speaking-recognition.jpg',
-    title: 'Stage Recognition',
-    description:
-      'Community acknowledgment and certificate presentation alongside fellow builders.',
-    fit: 'cover',
-  },
-];
-
 export const AchievementsGallery = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [lightboxImages, setLightboxImages] = useState<LightboxImage[] | null>(null);
@@ -359,24 +285,6 @@ export const AchievementsGallery = () => {
           onLeave: () => gsap.to(header, { opacity: 0, y: -24, duration: 0.4, ease: 'power2.in', overwrite: 'auto' }),
           onEnterBack: () => gsap.to(header, { opacity: 1, y: 0, duration: 0.65, ease: 'power3.out', overwrite: 'auto' }),
           onLeaveBack: () => gsap.to(header, { opacity: 0, y: 28, duration: 0.4, ease: 'power2.in', overwrite: 'auto' }),
-        });
-      }
-
-      const fanShowcase = root.querySelector<HTMLElement>('.achievements-fan-showcase');
-      if (fanShowcase) {
-        gsap.set(fanShowcase, { opacity: 0, y: 36, scale: 0.98 });
-        ScrollTrigger.create({
-          trigger: fanShowcase,
-          start: 'top 88%',
-          end: 'bottom 10%',
-          onEnter: () =>
-            gsap.to(fanShowcase, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power3.out', overwrite: 'auto' }),
-          onLeave: () =>
-            gsap.to(fanShowcase, { opacity: 0, y: -26, scale: 0.98, duration: 0.45, ease: 'power2.in', overwrite: 'auto' }),
-          onEnterBack: () =>
-            gsap.to(fanShowcase, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power3.out', overwrite: 'auto' }),
-          onLeaveBack: () =>
-            gsap.to(fanShowcase, { opacity: 0, y: 36, scale: 0.98, duration: 0.45, ease: 'power2.in', overwrite: 'auto' }),
         });
       }
 
@@ -467,31 +375,6 @@ export const AchievementsGallery = () => {
             <span className="text-[#262626]">·</span>
             <span>11 ARCHIVE FRAMES</span>
           </div>
-        </div>
-
-        {/* 21st.dev Card Hand Gallery */}
-        <div className="achievements-fan-showcase mb-14 border border-[#262626] bg-[#0D0D0D]/80 px-5 sm:px-10 py-8 sm:py-10">
-          <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-[#262626]">
-            <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#F2F2F2] animate-pulse" />
-              <span className="font-mono text-[9px] uppercase tracking-[0.25em] text-[#8E8E8E]">
-                INTERACTIVE ARCHIVE · CLICK OR DRAG A CARD UP TO SELECT
-              </span>
-            </div>
-            <span className="hidden sm:block font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E]">
-              CLICK ACTIVE CARD TO ZOOM
-            </span>
-          </div>
-
-          <CardHandGallery
-            cards={FAN_CARDS}
-            cardWidth={310}
-            className="max-w-6xl mx-auto pt-4"
-            onActiveClick={(card) => {
-              const idx = ALL_ARCHIVE_IMAGES.findIndex((img) => img.url === card.src);
-              openGallery(ALL_ARCHIVE_IMAGES, idx >= 0 ? idx : 0);
-            }}
-          />
         </div>
 
         {/* 6-Section Editorial Photo Grid */}
