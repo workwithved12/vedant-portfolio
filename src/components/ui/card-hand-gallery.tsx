@@ -13,6 +13,8 @@ export interface FanCardItem {
   title: string;
   /** Shown on the opposite side while this card is active. */
   description?: string;
+  /** How the image fits inside the landscape card frame. */
+  fit?: "cover" | "contain";
 }
 
 export interface CardHandGalleryProps {
@@ -20,7 +22,7 @@ export interface CardHandGalleryProps {
   cards: readonly FanCardItem[];
   /** Active card id. Pass to control the selection yourself. */
   activeId?: string;
-  /** Card width in pixels. Height follows a 5:7 ratio. Shrinks to fit narrow containers. */
+  /** Card width in pixels. Height follows a 16:10 landscape ratio. Shrinks to fit narrow containers. */
   cardWidth?: number;
   className?: string;
   /** Initially active card. Defaults to the first card. */
@@ -40,21 +42,20 @@ const HAND_SCALE = 0.72;
 /** Spread each card into a symmetric arc around the middle of the hand. */
 function fanTransform(index: number, count: number, spacing: number) {
   const offset = index - (count - 1) / 2;
-  // The arc keeps a constant total sweep, so a bigger hand fans tighter.
-  const stepDeg = count > 1 ? Math.min(9, 46 / (count - 1)) : 0;
+  const stepDeg = count > 1 ? Math.min(8, 38 / (count - 1)) : 0;
   const rotate = offset * stepDeg;
 
   return {
     rotate,
     x: offset * spacing,
-    y: Math.abs(rotate) * 1.9,
+    y: Math.abs(rotate) * 1.6,
   };
 }
 
 export function CardHandGallery({
   cards,
   activeId: controlledActiveId,
-  cardWidth = 224,
+  cardWidth = 310,
   className,
   defaultActiveId,
   onSelect,
@@ -62,15 +63,12 @@ export function CardHandGallery({
 }: CardHandGalleryProps) {
   const shouldReduceMotion = useReducedMotion();
   const fanRef = React.useRef<HTMLDivElement>(null);
-  // Set while a pointer drag is in flight so the trailing click is ignored.
   const draggingRef = React.useRef(false);
   const [fanWidth, setFanWidth] = React.useState<number | null>(null);
   const [internalActiveId, setInternalActiveId] = React.useState(
     defaultActiveId ?? cards[0]?.id,
   );
   const [hoveredId, setHoveredId] = React.useState<string | null>(null);
-  // Dragging a card claims the vertical touch axis, which on a phone means
-  // swiping over the fan scrolls nothing. Pointer devices only.
   const [canDrag, setCanDrag] = React.useState(false);
 
   const requestedId = controlledActiveId ?? internalActiveId;
@@ -100,15 +98,15 @@ export function CardHandGallery({
     return () => observer.disconnect();
   }, []);
 
-  // Cards shrink rather than overflow once the column gets narrow.
+  // Landscape 16:10 cards fit certificates & event photos without cropping edges.
   const width =
-    fanWidth === null ? cardWidth : Math.min(cardWidth, fanWidth * 0.55);
+    fanWidth === null ? cardWidth : Math.min(cardWidth, fanWidth * 0.66);
 
-  const height = width * 1.4;
-  const baseBottom = height * 0.09;
-  const hoverLift = height * 0.34;
-  const activeLift = height * 0.62;
-  const selectDistance = -height * 0.5;
+  const height = width * 0.625;
+  const baseBottom = Math.max(24, height * 0.14);
+  const hoverLift = Math.max(54, height * 0.42);
+  const activeLift = Math.max(150, height * 0.96);
+  const selectDistance = -Math.max(70, height * 0.45);
 
   const handCards = cards.filter((card) => card.id !== activeId);
   const hoveredIndex = hoveredId
@@ -117,12 +115,12 @@ export function CardHandGallery({
 
   const maxOffset = (handCards.length - 1) / 2;
   const halfAvailable =
-    fanWidth === null ? Number.POSITIVE_INFINITY : fanWidth / 2 - width * 0.45;
+    fanWidth === null ? Number.POSITIVE_INFINITY : fanWidth / 2 - width * 0.42;
   const fanSpacing =
     maxOffset > 0
       ? Math.min(
-          width * (handCards.length > 5 ? 0.43 : 0.52),
-          Math.max(width * 0.23, halfAvailable / maxOffset),
+          width * (handCards.length > 5 ? 0.32 : 0.38),
+          Math.max(width * 0.16, halfAvailable / maxOffset),
         )
       : 0;
 
@@ -160,11 +158,11 @@ export function CardHandGallery({
   return (
     <div
       className={cn(
-        "flex w-full flex-col items-center gap-6 sm:flex-row sm:items-center sm:gap-6 lg:gap-10",
+        "flex w-full flex-col items-center gap-8 lg:flex-row lg:items-center lg:gap-10",
         className,
       )}
     >
-      <div className="w-full shrink-0 text-center sm:w-40 sm:text-right md:w-48 lg:w-56">
+      <div className="w-full shrink-0 text-center lg:w-52 lg:text-right">
         {activeCard ? (
           <motion.div
             animate={{ opacity: 1, y: 0 }}
@@ -176,7 +174,7 @@ export function CardHandGallery({
               {String(activeIndex + 1).padStart(2, "0")} /{" "}
               {String(cards.length).padStart(2, "0")}
             </p>
-            <h3 className="mt-2 text-balance font-semibold text-2xl text-foreground leading-tight tracking-tight lg:text-3xl">
+            <h3 className="mt-2 text-balance font-semibold text-2xl text-foreground leading-tight tracking-tight">
               {activeCard.title}
             </h3>
           </motion.div>
@@ -186,7 +184,7 @@ export function CardHandGallery({
       <div
         className="relative w-full min-w-0 flex-1"
         ref={fanRef}
-        style={{ minHeight: height * 1.78 }}
+        style={{ minHeight: Math.max(360, height * 2.15) }}
       >
         {cards.map((card) => {
           const isActive = card.id === activeId;
@@ -206,7 +204,7 @@ export function CardHandGallery({
             const isHovered = card.id === hoveredId;
             const neighborShift =
               hoveredIndex !== -1 && !isHovered
-                ? (Math.sign(handIndex - hoveredIndex) * width * 0.14) /
+                ? (Math.sign(handIndex - hoveredIndex) * width * 0.12) /
                   Math.max(1, Math.abs(handIndex - hoveredIndex))
                 : 0;
             const dx = neighborShift;
@@ -252,7 +250,7 @@ export function CardHandGallery({
                   aria-label={card.title}
                   aria-pressed={isActive}
                   className={cn(
-                    "block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                    "group/card relative block rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                     isActive
                       ? onActiveClick
                         ? "cursor-zoom-in"
@@ -260,7 +258,7 @@ export function CardHandGallery({
                       : "cursor-grab active:cursor-grabbing",
                   )}
                   drag={canDrag && !isActive ? "y" : false}
-                  dragConstraints={{ bottom: 0, top: -height * 1.65 }}
+                  dragConstraints={{ bottom: 0, top: -height * 2 }}
                   dragElastic={0.12}
                   dragSnapToOrigin
                   onBlur={() => clearHover(card.id)}
@@ -293,16 +291,25 @@ export function CardHandGallery({
                   }}
                   type="button"
                 >
-                  <img
-                    alt=""
+                  <div
                     className={cn(
-                      "aspect-[5/7] select-none rounded-xl border bg-muted object-cover shadow-lg transition-colors",
-                      isActive ? "border-white/35" : "border-border",
+                      "aspect-[16/10] overflow-hidden rounded-lg border bg-[#111111] shadow-[0_20px_45px_rgba(0,0,0,0.75)] transition-colors",
+                      isActive ? "border-white/40" : "border-[#2A2A2A]",
                     )}
-                    draggable={false}
-                    src={card.src}
                     style={{ width }}
-                  />
+                  >
+                    <img
+                      alt=""
+                      className={cn(
+                        "h-full w-full select-none",
+                        card.fit === "contain"
+                          ? "object-contain p-1.5"
+                          : "object-cover object-top",
+                      )}
+                      draggable={false}
+                      src={card.src}
+                    />
+                  </div>
                 </motion.button>
               </motion.div>
             </motion.div>
@@ -312,7 +319,7 @@ export function CardHandGallery({
 
       <div
         aria-live="polite"
-        className="w-full shrink-0 text-center sm:w-40 sm:text-left md:w-48 lg:w-56"
+        className="w-full shrink-0 text-center lg:w-52 lg:text-left"
       >
         {activeCard?.description ? (
           <motion.p

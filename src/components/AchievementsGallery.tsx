@@ -285,6 +285,7 @@ const FAN_CARDS: FanCardItem[] = [
     title: 'SIH 2026 Certificate',
     description:
       'Smart India Hackathon 2026 Institute-Level Internal Selection Round participation certificate awarded at Parul University.',
+    fit: 'contain',
   },
   {
     id: 'sih-2026-team',
@@ -292,6 +293,7 @@ const FAN_CARDS: FanCardItem[] = [
     title: 'SIH 2026 Team Sprint',
     description:
       'Rapid MVP scoping, collaborative coding, and live architecture build during the Parul University hackathon round.',
+    fit: 'cover',
   },
   {
     id: 'power-bi-cert',
@@ -299,6 +301,7 @@ const FAN_CARDS: FanCardItem[] = [
     title: 'Power BI Certification',
     description:
       'Power BI for Beginners course completion via Simplilearn SkillUp, powered by Microsoft (Certificate Code: 11064082).',
+    fit: 'contain',
   },
   {
     id: 'mumbai-tech-week',
@@ -306,6 +309,7 @@ const FAN_CARDS: FanCardItem[] = [
     title: 'Mumbai Tech Week',
     description:
       'Keynote sessions and in-person networking with startup founders, AI engineers, and builder communities.',
+    fit: 'cover',
   },
   {
     id: 'mtw-team',
@@ -313,6 +317,7 @@ const FAN_CARDS: FanCardItem[] = [
     title: 'Builder Community',
     description:
       'Team meetup and peer technical exchange on site at Mumbai Tech Week.',
+    fit: 'cover',
   },
   {
     id: 'speaking-stage',
@@ -320,6 +325,7 @@ const FAN_CARDS: FanCardItem[] = [
     title: 'Stage Presentations',
     description:
       'Delivering live technical demos and system walkthroughs across university summits and competition stages.',
+    fit: 'cover',
   },
   {
     id: 'speaking-recognition',
@@ -327,6 +333,7 @@ const FAN_CARDS: FanCardItem[] = [
     title: 'Stage Recognition',
     description:
       'Community acknowledgment and certificate presentation alongside fellow builders.',
+    fit: 'cover',
   },
 ];
 
@@ -478,8 +485,8 @@ export const AchievementsGallery = () => {
 
           <CardHandGallery
             cards={FAN_CARDS}
-            cardWidth={210}
-            className="max-w-5xl mx-auto"
+            cardWidth={310}
+            className="max-w-6xl mx-auto pt-4"
             onActiveClick={(card) => {
               const idx = ALL_ARCHIVE_IMAGES.findIndex((img) => img.url === card.src);
               openGallery(ALL_ARCHIVE_IMAGES, idx >= 0 ? idx : 0);
@@ -518,7 +525,11 @@ export const AchievementsGallery = () => {
                 <img
                   src={card.primaryImage.url}
                   alt={card.primaryImage.alt}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                  className={`w-full h-full transition-transform duration-700 group-hover:scale-[1.04] ${
+                    card.primaryImage.isCertificate
+                      ? 'object-contain bg-[#111111] p-2'
+                      : 'object-cover object-top'
+                  }`}
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors" />
