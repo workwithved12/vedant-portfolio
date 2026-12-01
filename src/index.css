@@ -22,15 +22,15 @@
 
 @layer base {
   body {
-    background: #FFFFFF;
-    color: #0A0A0A;
+    background: #0D0D0D;
+    color: #F2F2F2;
     font-family: var(--font-sans);
   }
 
   .dark body,
   .dark {
-    background: #0A0A0A;
-    color: #FFFFFF;
+    background: #0D0D0D;
+    color: #F2F2F2;
   }
 }
 
@@ -39,23 +39,14 @@
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #F5F5F5;
+  background: #0D0D0D;
 }
 ::-webkit-scrollbar-thumb {
-  background: #9A9A9A;
+  background: #333333;
   border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #0A0A0A;
-}
-.dark ::-webkit-scrollbar-track {
-  background: #0A0A0A;
-}
-.dark ::-webkit-scrollbar-thumb {
-  background: #333;
-}
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: #9A9A9A;
+  background: #666666;
 }
 
 /* ─── Equalizer animation for Spotify widget ────────────────────────────── */

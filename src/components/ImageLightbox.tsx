@@ -87,7 +87,7 @@ export const ImageLightbox = ({
               {currentIndex + 1} / {images.length}
             </span>
             {currentItem?.isCertificate && (
-              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">
+              <span className="hidden sm:inline-flex items-center gap-1.5 text-xs font-mono font-semibold px-3 py-1 rounded-full bg-white/15 text-[#F2F2F2] border border-white/25">
                 <ShieldCheck size={13} />
                 <span>Verified Certificate</span>
               </span>
@@ -118,7 +118,7 @@ export const ImageLightbox = ({
             )}
             <button
               onClick={onClose}
-              className="p-2.5 rounded-full bg-white/10 hover:bg-rose-500/80 text-white transition-colors backdrop-blur-md"
+              className="p-2.5 rounded-full bg-white/10 hover:bg-[#F2F2F2] hover:text-[#0D0D0D] text-white transition-colors backdrop-blur-md"
               aria-label="Close Lightbox"
             >
               <X size={20} />
@@ -173,12 +173,12 @@ export const ImageLightbox = ({
                   const fallback = document.createElement('div');
                   fallback.className = 'fallback-container flex flex-col items-center justify-center p-10 text-center text-white';
                   fallback.innerHTML = `
-                    <div class="w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center mb-4 border border-amber-500/30">
+                    <div class="w-16 h-16 rounded-2xl bg-white/15 text-[#F2F2F2] flex items-center justify-center mb-4 border border-white/25">
                       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
                     </div>
                     <h3 class="text-xl font-bold font-mono tracking-tight mb-2">${currentItem.caption || 'Verified Record'}</h3>
                     <p class="text-xs text-neutral-400 max-w-md font-sans leading-relaxed mb-4">${currentItem.alt}</p>
-                    <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-amber-500/10 text-amber-300 border border-amber-500/30">Original Photo Upload Ready (Drop into public/achievements)</span>
+                    <span class="px-3.5 py-1.5 rounded-full text-xs font-mono font-medium bg-white/10 text-[#F2F2F2] border border-white/25">Original Photo Upload Ready (Drop into public/achievements)</span>
                   `;
                   parent.appendChild(fallback);
                 }
@@ -200,13 +200,13 @@ export const ImageLightbox = ({
             <div className="flex flex-wrap items-center gap-2 sm:gap-3 shrink-0">
               {currentItem.category && (
                 <span className="flex items-center gap-1 text-[11px] font-mono text-neutral-300 px-2.5 py-0.5 rounded-md bg-white/10">
-                  <Tag size={12} className="text-amber-400" />
+                  <Tag size={12} className="text-[#F2F2F2]" />
                   <span>{currentItem.category}</span>
                 </span>
               )}
               {currentItem.date && (
                 <span className="flex items-center gap-1 text-[11px] font-mono text-neutral-300 px-2.5 py-0.5 rounded-md bg-white/10">
-                  <Calendar size={12} className="text-blue-400" />
+                  <Calendar size={12} className="text-[#D4D4D4]" />
                   <span>{currentItem.date}</span>
                 </span>
               )}

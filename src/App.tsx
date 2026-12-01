@@ -20,7 +20,7 @@ import { GsapScrollSystem } from './components/GsapScrollSystem';
 export function App() {
   return (
     <CursorProvider>
-      <div className="min-h-screen bg-[#080808] text-[#F5F5F5] selection:bg-[#E50920] selection:text-white font-sans cursor-default overflow-x-hidden">
+      <div className="min-h-screen bg-[#0D0D0D] text-[#F2F2F2] selection:bg-[#F2F2F2] selection:text-[#0D0D0D] font-sans cursor-default overflow-x-hidden">
         <GsapScrollSystem />
         <CustomCursor />
         <Navbar darkMode={false} setDarkMode={() => {}} />

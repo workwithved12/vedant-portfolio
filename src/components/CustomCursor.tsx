@@ -113,7 +113,7 @@ export const CustomCursor = () => {
         // Draw node dot
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(77, 124, 255, 0.35)';
+        ctx.fillStyle = 'rgba(242, 242, 242, 0.25)';
         ctx.fill();
 
         // Connect node-to-node spider threads
@@ -121,11 +121,11 @@ export const CustomCursor = () => {
           const m = nodes[j];
           const d = Math.hypot(n.x - m.x, n.y - m.y);
           if (d < linkDist) {
-            const alpha = (1 - d / linkDist) * 0.16;
+            const alpha = (1 - d / linkDist) * 0.12;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
             ctx.lineTo(m.x, m.y);
-            ctx.strokeStyle = `rgba(15, 76, 255, ${alpha})`;
+            ctx.strokeStyle = `rgba(212, 212, 212, ${alpha})`;
             ctx.lineWidth = 0.8;
             ctx.stroke();
           }
@@ -135,11 +135,11 @@ export const CustomCursor = () => {
         if (active) {
           const dc = Math.hypot(px - n.x, py - n.y);
           if (dc < cursorDist) {
-            const alpha = (1 - dc / cursorDist) * 0.55;
+            const alpha = (1 - dc / cursorDist) * 0.4;
             ctx.beginPath();
             ctx.moveTo(px, py);
             ctx.lineTo(n.x, n.y);
-            ctx.strokeStyle = `rgba(77, 124, 255, ${alpha})`;
+            ctx.strokeStyle = `rgba(242, 242, 242, ${alpha})`;
             ctx.lineWidth = 1.1;
             ctx.stroke();
           }
@@ -169,12 +169,12 @@ export const CustomCursor = () => {
         aria-hidden="true"
       />
 
-      {/* Precision Cobalt Cursor */}
+      {/* Precision Matte White Cursor */}
       {isVisible && (
         <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
           {!hasText && (
             <motion.div
-              className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#0F4CFF] pointer-events-none -translate-x-1/2 -translate-y-1/2 shadow-[0_0_10px_#0F4CFF]"
+              className="fixed top-0 left-0 w-2 h-2 rounded-full bg-[#F2F2F2] pointer-events-none -translate-x-1/2 -translate-y-1/2 shadow-[0_0_8px_rgba(255,255,255,0.45)]"
               style={{ x: mouseX, y: mouseY }}
             />
           )}
@@ -182,10 +182,10 @@ export const CustomCursor = () => {
           <motion.div
             className={`fixed top-0 left-0 flex items-center justify-center pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-colors duration-200 ${
               hasText
-                ? 'px-3 py-1.5 bg-[#0F4CFF] text-white shadow-xl border border-white/25'
+                ? 'px-3 py-1.5 bg-[#F2F2F2] text-[#0D0D0D] shadow-xl border border-black/15'
                 : cursorVariant === 'hover'
-                ? 'w-10 h-10 rounded-full border border-[#0F4CFF] bg-[#0F4CFF]/15'
-                : 'w-7 h-7 rounded-full border border-[#4D7CFF]/60'
+                ? 'w-10 h-10 rounded-full border border-[#F2F2F2] bg-white/10'
+                : 'w-7 h-7 rounded-full border border-white/45'
             }`}
             style={{ x: smoothX, y: smoothY }}
             initial={{ scale: 0.5, opacity: 0 }}

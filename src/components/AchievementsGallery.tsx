@@ -56,7 +56,7 @@ export const AchievementsGallery = () => {
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
   return (
-    <section id="achievements" className="py-24 md:py-32 px-6 sm:px-12 bg-[#111111] border-t border-[#292929]">
+    <section id="achievements" className="py-24 md:py-32 px-6 sm:px-12 bg-[#141414] border-t border-[#262626]">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Header */}
@@ -65,15 +65,15 @@ export const AchievementsGallery = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-16 pb-6 border-b border-[#292929]"
+          className="mb-16 pb-6 border-b border-[#262626]"
         >
-          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— 05 / ACHIEVEMENTS & CERTIFICATIONS</div>
+          <div className="text-[#D4D4D4] text-xs font-mono uppercase tracking-widest mb-3">— 05 / ACHIEVEMENTS & CERTIFICATIONS</div>
           <h2
-            className="font-['Anton'] text-[#F5F5F5] leading-[0.92] uppercase"
+            className="font-['Anton'] text-[#F2F2F2] leading-[0.92] uppercase"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', letterSpacing: '-0.02em' }}
           >
             PROOF OF WORK.<br />
-            <span className="text-[#E50920]">NOT JUST WORDS.</span>
+            <span className="text-[#8E8E8E]">NOT JUST WORDS.</span>
           </h2>
         </motion.div>
 
@@ -90,7 +90,7 @@ export const AchievementsGallery = () => {
               {/* Certificate preview — large and prominent */}
               <div className={idx % 2 !== 0 ? 'lg:order-2' : ''}>
                 <button
-                  className="relative w-full aspect-[16/11] overflow-hidden border border-[#292929] hover:border-[#E50920]/40 transition-colors group block"
+                  className="relative w-full aspect-[16/11] overflow-hidden border border-[#262626] hover:border-white/40 transition-colors group block"
                   onClick={() => {
                     const imgs: LightboxImage[] = [
                       { url: item.certImage, caption: item.subtitle, alt: item.certAlt, isCertificate: true, organization: item.issuer, date: item.year, category: item.category },
@@ -108,17 +108,17 @@ export const AchievementsGallery = () => {
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors" />
                   <div className="absolute top-4 left-4">
-                    <span className="text-[9px] font-bold uppercase tracking-widest bg-[#E50920] text-white px-2 py-1">{item.category}</span>
+                    <span className="text-[9px] font-bold uppercase tracking-widest bg-[#F2F2F2] text-[#0D0D0D] px-2 py-1">{item.category}</span>
                   </div>
                   <div className="absolute bottom-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="text-[10px] font-bold uppercase tracking-widest bg-black/85 text-[#E50920] border border-[#E50920]/30 px-3 py-1.5">View Full Certificate →</span>
+                    <span className="text-[10px] font-bold uppercase tracking-widest bg-[#0D0D0D]/90 text-[#F2F2F2] border border-white/25 px-3 py-1.5">View Full Certificate →</span>
                   </div>
                 </button>
 
                 {/* Small event thumbnail only if SIH (genuinely useful) */}
                 {item.eventImages.length > 0 && (
                   <button
-                    className="mt-2 w-full aspect-[21/8] overflow-hidden border border-[#292929] hover:border-[#E50920]/40 transition-colors group/ev block"
+                    className="mt-2 w-full aspect-[21/8] overflow-hidden border border-[#262626] hover:border-white/40 transition-colors group/ev block"
                     onClick={() => {
                       const imgs: LightboxImage[] = [
                         { url: item.certImage, caption: item.subtitle, alt: item.certAlt, isCertificate: true, organization: item.issuer, date: item.year, category: item.category },
@@ -136,48 +136,48 @@ export const AchievementsGallery = () => {
 
               {/* Details */}
               <div className={idx % 2 !== 0 ? 'lg:order-1' : ''}>
-                <div className="font-['Anton'] text-5xl text-[#E50920]/25 leading-none mb-5">{item.num}</div>
+                <div className="font-['Anton'] text-5xl text-white/20 leading-none mb-5">{item.num}</div>
 
-                <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920] mb-3">{item.category}</div>
-                <h3 className="text-2xl sm:text-3xl font-bold text-[#F5F5F5] mb-2 leading-tight">{item.title}</h3>
-                <p className="text-[#E50920] text-sm font-semibold mb-5">{item.subtitle}</p>
+                <div className="font-mono text-[9px] uppercase tracking-widest text-[#D4D4D4] mb-3">{item.category}</div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-[#F2F2F2] mb-2 leading-tight">{item.title}</h3>
+                <p className="text-[#D4D4D4] text-sm font-semibold mb-5">{item.subtitle}</p>
 
                 {/* Meta panel */}
-                <div className="border border-[#292929] p-5 mb-5 space-y-2.5">
+                <div className="border border-[#262626] bg-[#0D0D0D]/50 p-5 mb-5 space-y-2.5">
                   <div className="flex gap-4">
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999] min-w-[90px]">Issuer</span>
-                    <span className="text-[#F5F5F5] text-sm font-semibold">{item.issuer}</span>
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] min-w-[90px]">Issuer</span>
+                    <span className="text-[#F2F2F2] text-sm font-semibold">{item.issuer}</span>
                   </div>
                   {'poweredBy' in item && (
                     <div className="flex gap-4">
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999] min-w-[90px]">Powered by</span>
-                      <span className="text-[#F5F5F5] text-sm font-semibold">{(item as typeof ACHIEVEMENTS[1]).poweredBy}</span>
+                      <span className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] min-w-[90px]">Powered by</span>
+                      <span className="text-[#F2F2F2] text-sm font-semibold">{(item as typeof ACHIEVEMENTS[1]).poweredBy}</span>
                     </div>
                   )}
                   <div className="flex gap-4">
-                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999] min-w-[90px]">Date</span>
-                    <span className="text-[#F5F5F5] text-sm font-semibold">{item.year}</span>
+                    <span className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] min-w-[90px]">Date</span>
+                    <span className="text-[#F2F2F2] text-sm font-semibold">{item.year}</span>
                   </div>
                   {'certCode' in item && (item as typeof ACHIEVEMENTS[1]).certCode && (
                     <div className="flex gap-4">
-                      <span className="font-mono text-[9px] uppercase tracking-widest text-[#999999] min-w-[90px]">Code</span>
-                      <span className="font-mono text-[#F5F5F5] text-sm">{(item as typeof ACHIEVEMENTS[1]).certCode}</span>
+                      <span className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] min-w-[90px]">Code</span>
+                      <span className="font-mono text-[#F2F2F2] text-sm">{(item as typeof ACHIEVEMENTS[1]).certCode}</span>
                     </div>
                   )}
                 </div>
 
-                <p className="text-[#999999] text-sm leading-relaxed mb-5">{item.desc}</p>
+                <p className="text-[#9A9A9A] text-sm leading-relaxed mb-5">{item.desc}</p>
 
                 <ul className="space-y-2 mb-5">
                   {item.highlights.map((h, hi) => (
-                    <li key={hi} className="flex items-start gap-3 text-sm text-[#999999]">
-                      <span className="text-[#E50920] mt-1 shrink-0">+</span> {h}
+                    <li key={hi} className="flex items-start gap-3 text-sm text-[#9A9A9A]">
+                      <span className="text-[#F2F2F2] mt-1 shrink-0">+</span> {h}
                     </li>
                   ))}
                 </ul>
 
                 {'note' in item && item.note && (
-                  <p className="text-[#999999]/55 text-xs italic leading-relaxed mb-5">{item.note}</p>
+                  <p className="text-[#8E8E8E]/70 text-xs italic leading-relaxed mb-5">{item.note}</p>
                 )}
 
                 <button
@@ -189,7 +189,7 @@ export const AchievementsGallery = () => {
                     setLightboxImages(imgs);
                     setLightboxIndex(0);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#E50920] border-b border-[#E50920] pb-0.5 hover:gap-3 transition-all"
+                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-widest text-[#F2F2F2] border-b border-[#F2F2F2] pb-0.5 hover:gap-3 transition-all"
                 >
                   VIEW CERTIFICATE →
                 </button>

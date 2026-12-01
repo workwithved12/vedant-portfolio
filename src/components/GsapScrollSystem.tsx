@@ -89,7 +89,7 @@ export const GsapScrollSystem = () => {
   return (
     <div className="fixed top-0 left-0 right-0 h-[3px] z-[60] pointer-events-none bg-transparent">
       <div
-        className="gsap-scroll-progress h-full w-full bg-gradient-to-r from-[#0F4CFF] via-[#4D7CFF] to-white origin-left"
+        className="gsap-scroll-progress h-full w-full bg-gradient-to-r from-[#525252] via-[#A3A3A3] to-[#F2F2F2] origin-left"
         style={{ transform: 'scaleX(0)' }}
       />
     </div>

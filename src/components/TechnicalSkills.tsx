@@ -32,7 +32,7 @@ const SKILL_CATEGORIES = [
 
 export const TechnicalSkills = () => {
   return (
-    <section id="skills" className="py-24 md:py-32 px-6 sm:px-12 bg-[#111111] border-t border-[#292929]">
+    <section id="skills" className="py-24 md:py-32 px-6 sm:px-12 bg-[#141414] border-t border-[#262626]">
       <div className="max-w-[1400px] mx-auto">
 
         <motion.div
@@ -40,19 +40,19 @@ export const TechnicalSkills = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-16 pb-6 border-b border-[#292929]"
+          className="mb-16 pb-6 border-b border-[#262626]"
         >
-          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— 07 / TECHNICAL SKILLS</div>
+          <div className="text-[#D4D4D4] text-xs font-mono uppercase tracking-widest mb-3">— 07 / TECHNICAL SKILLS</div>
           <h2
-            className="font-['Anton'] text-[#F5F5F5] leading-[0.92] uppercase"
+            className="font-['Anton'] text-[#F2F2F2] leading-[0.92] uppercase"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', letterSpacing: '-0.02em' }}
           >
             TOOLS I<br />
-            <span className="text-[#E50920]">BUILD WITH.</span>
+            <span className="text-[#8E8E8E]">BUILD WITH.</span>
           </h2>
         </motion.div>
 
-        <div className="space-y-0 divide-y divide-[#292929] border border-[#292929]">
+        <div className="space-y-0 divide-y divide-[#262626] border border-[#262626]">
           {SKILL_CATEGORIES.map((cat, i) => (
             <motion.div
               key={cat.label}
@@ -60,19 +60,19 @@ export const TechnicalSkills = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: i * 0.07 }}
-              className="group grid grid-cols-1 md:grid-cols-12 gap-6 px-7 py-7 hover:bg-[#080808] transition-colors"
+              className="group grid grid-cols-1 md:grid-cols-12 gap-6 px-7 py-7 hover:bg-[#0D0D0D] transition-colors"
             >
               <div className="md:col-span-1">
-                <div className="font-['Anton'] text-3xl text-[#E50920]/30 group-hover:text-[#E50920]/70 transition-colors leading-none">{cat.num}</div>
+                <div className="font-['Anton'] text-3xl text-white/25 group-hover:text-white/75 transition-colors leading-none">{cat.num}</div>
               </div>
               <div className="md:col-span-3">
-                <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920]">{cat.label}</div>
+                <div className="font-mono text-[9px] uppercase tracking-widest text-[#D4D4D4]">{cat.label}</div>
               </div>
               <div className="md:col-span-8 flex flex-wrap gap-2">
                 {cat.skills.map(s => (
                   <span
                     key={s}
-                    className="text-[11px] font-semibold uppercase tracking-wider border border-[#292929] text-[#999999] group-hover:border-[#E50920]/30 group-hover:text-[#F5F5F5] px-3 py-1.5 transition-colors"
+                    className="text-[11px] font-semibold uppercase tracking-wider border border-[#262626] text-[#9A9A9A] group-hover:border-white/30 group-hover:text-[#F2F2F2] px-3 py-1.5 transition-colors"
                   >
                     {s}
                   </span>
@@ -87,9 +87,9 @@ export const TechnicalSkills = () => {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mt-8 text-[#999999] text-xs leading-relaxed border-l-2 border-[#E50920] pl-5"
+          className="mt-8 text-[#9A9A9A] text-xs leading-relaxed border-l-2 border-[#F2F2F2] pl-5"
         >
-          <span className="text-[#F5F5F5] font-semibold">Always learning.</span>{' '}
+          <span className="text-[#F2F2F2] font-semibold">Always learning.</span>{' '}
           Continuously expanding capabilities through online courses, hackathon participation and hands-on project work.
           Current focus areas: Generative AI applications, Power BI analytics, and advanced Python for data science.
         </motion.p>

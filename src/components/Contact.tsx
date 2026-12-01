@@ -25,7 +25,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 px-6 sm:px-10 bg-[#111111] border-t border-[#292929]">
+    <section id="contact" className="py-24 md:py-32 px-6 sm:px-10 bg-[#141414] border-t border-[#262626]">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Header */}
@@ -34,17 +34,17 @@ export const Contact = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
-          className="mb-16 pb-6 border-b border-[#292929]"
+          className="mb-16 pb-6 border-b border-[#262626]"
         >
-          <div className="text-[#E50920] text-xs font-mono uppercase tracking-widest mb-3">— 09 / CONTACT</div>
+          <div className="text-[#D4D4D4] text-xs font-mono uppercase tracking-widest mb-3">— 09 / CONTACT</div>
           <h2
-            className="font-['Anton'] text-[#F5F5F5] leading-[0.92] uppercase"
+            className="font-['Anton'] text-[#F2F2F2] leading-[0.92] uppercase"
             style={{ fontSize: 'clamp(2.4rem, 5vw, 4.5rem)', letterSpacing: '-0.02em' }}
           >
             LET'S BUILD SOMETHING<br />
-            <span className="text-[#E50920]">MEANINGFUL.</span>
+            <span className="text-[#8E8E8E]">MEANINGFUL.</span>
           </h2>
-          <p className="text-[#999999] text-base mt-4 max-w-xl leading-relaxed">
+          <p className="text-[#9A9A9A] text-base mt-4 max-w-xl leading-relaxed">
             Have an idea, a collaboration opportunity or a technology project? Let's connect and create something valuable.
           </p>
         </motion.div>
@@ -61,17 +61,17 @@ export const Contact = () => {
           >
             {/* Email */}
             <div>
-              <div className="font-mono text-[9px] uppercase tracking-widest text-[#E50920] mb-3">EMAIL</div>
+              <div className="font-mono text-[9px] uppercase tracking-widest text-[#D4D4D4] mb-3">EMAIL</div>
               <button
                 onClick={handleCopy}
-                className="text-[#F5F5F5] font-bold text-lg hover:text-[#E50920] transition-colors flex items-center gap-3"
+                className="text-[#F2F2F2] font-bold text-lg hover:text-white transition-colors flex items-center gap-3"
               >
                 {EMAIL}
-                <span className="font-mono text-[10px] text-[#999999]">{copied ? '✓ COPIED' : 'COPY'}</span>
+                <span className="font-mono text-[10px] text-[#8E8E8E]">{copied ? '✓ COPIED' : 'COPY'}</span>
               </button>
             </div>
 
-            <div className="w-full h-px bg-[#292929]" />
+            <div className="w-full h-px bg-[#262626]" />
 
             {/* Links */}
             <div className="space-y-5">
@@ -82,12 +82,12 @@ export const Contact = () => {
                 { label: 'WEBSITE', value: 'vedantlokhande.in', href: WEBSITE },
               ].map(link => (
                 <div key={link.label}>
-                  <div className="font-mono text-[9px] uppercase tracking-widest text-[#999999] mb-1">{link.label}</div>
+                  <div className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] mb-1">{link.label}</div>
                   <a
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[#F5F5F5] font-medium text-sm hover:text-[#E50920] transition-colors"
+                    className="text-[#F2F2F2] font-medium text-sm hover:text-white transition-colors"
                   >
                     {link.value} ↗
                   </a>
@@ -95,15 +95,15 @@ export const Contact = () => {
               ))}
             </div>
 
-            <div className="w-full h-px bg-[#292929]" />
+            <div className="w-full h-px bg-[#262626]" />
 
             {/* Availability */}
-            <div className="border border-[#E50920]/30 p-5">
+            <div className="border border-white/25 bg-[#0D0D0D]/50 p-5">
               <div className="flex items-center gap-2 mb-2">
-                <span className="w-2 h-2 rounded-full bg-[#E50920] animate-pulse" />
-                <span className="font-mono text-[9px] uppercase tracking-widest text-[#E50920]">OPEN TO OPPORTUNITIES</span>
+                <span className="w-2 h-2 rounded-full bg-[#F2F2F2] animate-pulse" />
+                <span className="font-mono text-[9px] uppercase tracking-widest text-[#F2F2F2]">OPEN TO OPPORTUNITIES</span>
               </div>
-              <p className="text-[#999999] text-xs leading-relaxed">
+              <p className="text-[#9A9A9A] text-xs leading-relaxed">
                 Available for Data Science collaborations, GenAI projects, hackathons, freelance work, and creative technology opportunities.
               </p>
             </div>
@@ -120,60 +120,60 @@ export const Contact = () => {
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label className="font-mono text-[9px] uppercase tracking-widest text-[#999999] block mb-2">NAME *</label>
+                  <label className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] block mb-2">NAME *</label>
                   <input
                     type="text"
                     placeholder="Your full name"
                     required
                     value={formData.name}
                     onChange={e => setFormData(p => ({ ...p, name: e.target.value }))}
-                    className="w-full bg-[#080808] border border-[#292929] text-[#F5F5F5] placeholder-[#999999]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#E50920] transition-colors"
+                    className="w-full bg-[#0D0D0D] border border-[#262626] text-[#F2F2F2] placeholder-[#8E8E8E]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#F2F2F2] transition-colors"
                   />
                 </div>
                 <div>
-                  <label className="font-mono text-[9px] uppercase tracking-widest text-[#999999] block mb-2">EMAIL *</label>
+                  <label className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] block mb-2">EMAIL *</label>
                   <input
                     type="email"
                     placeholder="your@email.com"
                     required
                     value={formData.email}
                     onChange={e => setFormData(p => ({ ...p, email: e.target.value }))}
-                    className="w-full bg-[#080808] border border-[#292929] text-[#F5F5F5] placeholder-[#999999]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#E50920] transition-colors"
+                    className="w-full bg-[#0D0D0D] border border-[#262626] text-[#F2F2F2] placeholder-[#8E8E8E]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#F2F2F2] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="font-mono text-[9px] uppercase tracking-widest text-[#999999] block mb-2">SUBJECT</label>
+                <label className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] block mb-2">SUBJECT</label>
                 <input
                   type="text"
                   placeholder="Project collaboration, hackathon, freelance..."
                   value={formData.subject}
                   onChange={e => setFormData(p => ({ ...p, subject: e.target.value }))}
-                  className="w-full bg-[#080808] border border-[#292929] text-[#F5F5F5] placeholder-[#999999]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#E50920] transition-colors"
+                  className="w-full bg-[#0D0D0D] border border-[#262626] text-[#F2F2F2] placeholder-[#8E8E8E]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#F2F2F2] transition-colors"
                 />
               </div>
 
               <div>
-                <label className="font-mono text-[9px] uppercase tracking-widest text-[#999999] block mb-2">MESSAGE *</label>
+                <label className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] block mb-2">MESSAGE *</label>
                 <textarea
                   rows={6}
                   placeholder="Tell me about your idea or opportunity..."
                   required
                   value={formData.message}
                   onChange={e => setFormData(p => ({ ...p, message: e.target.value }))}
-                  className="w-full bg-[#080808] border border-[#292929] text-[#F5F5F5] placeholder-[#999999]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#E50920] transition-colors resize-none"
+                  className="w-full bg-[#0D0D0D] border border-[#262626] text-[#F2F2F2] placeholder-[#8E8E8E]/50 px-4 py-3 text-sm focus:outline-none focus:border-[#F2F2F2] transition-colors resize-none"
                 />
               </div>
 
               <div className="flex items-center gap-4">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#E50920] text-white text-xs font-bold uppercase tracking-widest hover:bg-[#C0071A] transition-colors"
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#F2F2F2] text-[#0D0D0D] text-xs font-bold uppercase tracking-widest hover:bg-[#D4D4D4] transition-colors"
                 >
                   SEND MESSAGE →
                 </button>
-                <span className="text-[#999999] text-xs">Opens your email client</span>
+                <span className="text-[#8E8E8E] text-xs">Opens your email client</span>
               </div>
             </form>
           </motion.div>

@@ -31,13 +31,13 @@ export const Navbar = ({ darkMode: _darkMode, setDarkMode: _setDarkMode }: Navba
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#080808]/95 backdrop-blur-xl border-b border-[#292929]' : 'bg-transparent'
+        scrolled ? 'bg-[#0D0D0D]/95 backdrop-blur-xl border-b border-[#262626]' : 'bg-transparent'
       }`}
     >
       <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-6 px-6 sm:px-10 h-16">
 
         {/* Brand */}
-        <a href="#home" className="font-black text-sm uppercase tracking-widest text-[#F5F5F5] hover:text-[#E50920] transition-colors">
+        <a href="#home" className="font-black text-sm uppercase tracking-widest text-[#F2F2F2] hover:text-white transition-colors">
           VEDANT LOKHANDE
         </a>
 
@@ -50,8 +50,8 @@ export const Navbar = ({ darkMode: _darkMode, setDarkMode: _setDarkMode }: Navba
               onClick={() => setActive(link.name)}
               className={`px-4 py-2 text-xs font-semibold uppercase tracking-widest transition-all ${
                 active === link.name
-                  ? 'text-[#E50920]'
-                  : 'text-[#999999] hover:text-[#F5F5F5]'
+                  ? 'text-[#F2F2F2]'
+                  : 'text-[#8E8E8E] hover:text-[#F2F2F2]'
               }`}
             >
               {link.name}
@@ -61,16 +61,16 @@ export const Navbar = ({ darkMode: _darkMode, setDarkMode: _setDarkMode }: Navba
 
         {/* Right — availability badge */}
         <div className="hidden md:flex items-center gap-4">
-          <div className="flex items-center gap-2 border border-[#E50920]/30 px-3 py-1.5 rounded-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E50920] animate-pulse" />
-            <span className="text-[9px] font-bold uppercase tracking-widest text-[#E50920]">Open to Opportunities</span>
+          <div className="flex items-center gap-2 border border-white/25 bg-white/[0.03] px-3 py-1.5 rounded-sm">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#F2F2F2] animate-pulse" />
+            <span className="text-[9px] font-bold uppercase tracking-widest text-[#F2F2F2]">Open to Opportunities</span>
           </div>
         </div>
 
         {/* Mobile */}
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="lg:hidden text-xs font-bold uppercase tracking-widest text-[#F5F5F5] border border-[#292929] px-4 py-2"
+          className="lg:hidden text-xs font-bold uppercase tracking-widest text-[#F2F2F2] border border-[#262626] px-4 py-2"
         >
           {mobileOpen ? 'CLOSE' : 'MENU'}
         </button>
@@ -78,21 +78,21 @@ export const Navbar = ({ darkMode: _darkMode, setDarkMode: _setDarkMode }: Navba
 
       {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="lg:hidden bg-[#080808] border-t border-[#292929] px-6 py-6">
+        <div className="lg:hidden bg-[#0D0D0D] border-t border-[#262626] px-6 py-6">
           <div className="flex flex-col gap-4">
             {NAV_LINKS.map(link => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={() => { setActive(link.name); setMobileOpen(false); }}
-                className="text-sm font-bold uppercase tracking-widest text-[#999999] hover:text-[#E50920] py-2 border-b border-[#292929] transition-colors"
+                className="text-sm font-bold uppercase tracking-widest text-[#8E8E8E] hover:text-[#F2F2F2] py-2 border-b border-[#262626] transition-colors"
               >
                 {link.name}
               </a>
             ))}
             <div className="flex gap-6 pt-2">
-              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold uppercase tracking-widest text-[#E50920]">GitHub ↗</a>
-              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold uppercase tracking-widest text-[#E50920]">LinkedIn ↗</a>
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold uppercase tracking-widest text-[#F2F2F2]">GitHub ↗</a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="text-xs font-semibold uppercase tracking-widest text-[#F2F2F2]">LinkedIn ↗</a>
             </div>
           </div>
         </div>
