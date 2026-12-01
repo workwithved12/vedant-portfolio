@@ -56,7 +56,7 @@ export const AchievementsGallery = () => {
   const [lightboxIndex, setLightboxIndex] = useState(0);
 
   return (
-    <section id="achievements" className="py-24 md:py-32 px-6 sm:px-12 bg-[#141414] border-t border-[#262626]">
+    <section id="achievements" className="py-24 md:py-32 px-6 sm:px-12 bg-[#141414]/80 border-t border-[#262626]">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Header */}

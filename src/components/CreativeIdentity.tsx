@@ -5,7 +5,7 @@ import { INSTAGRAM_URL } from '../data/portfolioData';
 // Section 08 — Creative Identity (text-only, no photo gallery, one Instagram CTA)
 export const CreativeIdentity = () => {
   return (
-    <section id="creative" className="py-24 md:py-32 px-6 sm:px-12 bg-[#0D0D0D] border-t border-[#262626]">
+    <section id="creative" className="py-24 md:py-32 px-6 sm:px-12 bg-transparent border-t border-[#262626]">
       <div className="max-w-[1400px] mx-auto">
 
         <motion.div

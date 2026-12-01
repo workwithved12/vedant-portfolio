@@ -46,7 +46,7 @@ const EXPERIENCE = [
 
 export const LeadershipCommunity = () => {
   return (
-    <section id="leadership" className="py-24 md:py-32 px-6 sm:px-10 bg-[#0D0D0D] border-t border-[#262626]">
+    <section id="leadership" className="py-24 md:py-32 px-6 sm:px-10 bg-transparent border-t border-[#262626]">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Header */}

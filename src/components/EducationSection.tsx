@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 // Section 06 — Education (text-only, no photos)
 export const EducationSection = () => {
   return (
-    <section id="education" className="py-24 md:py-32 px-6 sm:px-12 bg-[#0D0D0D] border-t border-[#262626]">
+    <section id="education" className="py-24 md:py-32 px-6 sm:px-12 bg-transparent border-t border-[#262626]">
       <div className="max-w-[1400px] mx-auto">
 
         <motion.div

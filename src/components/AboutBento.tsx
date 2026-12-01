@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 // About — text-only, no portrait (portrait is ONLY in Hero)
 export const AboutBento = () => {
   return (
-    <section id="about" className="py-24 md:py-32 px-6 sm:px-12 bg-[#0D0D0D] border-t border-[#262626]">
+    <section id="about" className="py-24 md:py-32 px-6 sm:px-12 bg-transparent border-t border-[#262626]">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Section label */}

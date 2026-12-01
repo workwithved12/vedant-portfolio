@@ -6,7 +6,7 @@ export const Hero = () => {
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full overflow-hidden bg-[#0D0D0D] flex flex-col pt-16"
+      className="relative min-h-screen w-full overflow-hidden bg-transparent flex flex-col pt-16"
     >
       {/* Top meta bar */}
       <div className="relative z-20 flex items-center justify-between px-6 sm:px-12 pt-5 pb-2">

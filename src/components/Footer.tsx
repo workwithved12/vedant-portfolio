@@ -12,7 +12,7 @@ export const Footer = () => {
   const { personal } = PORTFOLIO_DATA;
 
   return (
-    <footer className="bg-[#0D0D0D] border-t border-[#262626] px-6 sm:px-10 py-16">
+    <footer className="relative z-10 bg-transparent border-t border-[#262626] px-6 sm:px-10 py-16">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Top — large name + tagline */}

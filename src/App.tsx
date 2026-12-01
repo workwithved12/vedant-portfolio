@@ -1,5 +1,6 @@
 import { CursorProvider } from './context/CursorContext';
 import { CustomCursor } from './components/CustomCursor';
+import { AnimatedFadeBackground } from './components/AnimatedFadeBackground';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { AboutBento } from './components/AboutBento';
@@ -20,11 +21,12 @@ import { GsapScrollSystem } from './components/GsapScrollSystem';
 export function App() {
   return (
     <CursorProvider>
-      <div className="min-h-screen bg-[#0D0D0D] text-[#F2F2F2] selection:bg-[#F2F2F2] selection:text-[#0D0D0D] font-sans cursor-default overflow-x-hidden">
+      <div className="relative min-h-screen bg-[#0D0D0D] text-[#F2F2F2] selection:bg-[#F2F2F2] selection:text-[#0D0D0D] font-sans cursor-default overflow-x-hidden">
+        <AnimatedFadeBackground />
         <GsapScrollSystem />
         <CustomCursor />
         <Navbar darkMode={false} setDarkMode={() => {}} />
-        <main>
+        <main className="relative z-10">
           {/* 01 — Hero: portrait lives here and ONLY here */}
           <Hero />
           {/* 02 — About: text-only */}
