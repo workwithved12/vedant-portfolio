@@ -32,7 +32,7 @@ const SKILL_CATEGORIES = [
 
 export const TechnicalSkills = () => {
   return (
-    <section id="skills" className="py-24 md:py-32 px-6 sm:px-12 bg-[#141414]/80 border-t border-[#262626]">
+    <section id="skills" className="py-24 md:py-32 px-6 sm:px-12 bg-transparent border-t border-white/10">
       <div className="max-w-[1400px] mx-auto">
 
         <motion.div
@@ -52,7 +52,7 @@ export const TechnicalSkills = () => {
           </h2>
         </motion.div>
 
-        <div className="space-y-0 divide-y divide-[#262626] border border-[#262626]">
+        <div className="glass-panel rounded-3xl space-y-0 divide-y divide-white/10 overflow-hidden">
           {SKILL_CATEGORIES.map((cat, i) => (
             <motion.div
               key={cat.label}

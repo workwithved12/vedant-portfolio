@@ -13,6 +13,7 @@ interface SpiderNode {
 export const CustomCursor = () => {
   const { cursorText, cursorVariant } = useCursor();
   const [isVisible, setIsVisible] = useState(false);
+  const [isHovering, setIsHovering] = useState(false);
   const [isTouchDevice, setIsTouchDevice] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointerPos = useRef({ x: -999, y: -999, active: false });
@@ -37,6 +38,9 @@ export const CustomCursor = () => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
       pointerPos.current = { x: e.clientX, y: e.clientY, active: true };
+      const target = e.target as HTMLElement | null;
+      const isInteractive = Boolean(target?.closest('a, button, [role="button"], input, textarea'));
+      setIsHovering(isInteractive);
       if (!isVisible) setIsVisible(true);
     };
 
@@ -183,7 +187,7 @@ export const CustomCursor = () => {
             className={`fixed top-0 left-0 flex items-center justify-center pointer-events-none -translate-x-1/2 -translate-y-1/2 transition-colors duration-200 ${
               hasText
                 ? 'px-3 py-1.5 bg-[#F2F2F2] text-[#0D0D0D] shadow-xl border border-black/15'
-                : cursorVariant === 'hover'
+                : cursorVariant === 'hover' || isHovering
                 ? 'w-10 h-10 rounded-full border border-[#F2F2F2] bg-white/10'
                 : 'w-7 h-7 rounded-full border border-white/45'
             }`}

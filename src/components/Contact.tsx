@@ -25,7 +25,7 @@ export const Contact = () => {
   };
 
   return (
-    <section id="contact" className="py-24 md:py-32 px-6 sm:px-10 bg-[#141414]/80 border-t border-[#262626]">
+    <section id="contact" className="py-24 md:py-32 px-6 sm:px-10 bg-transparent border-t border-white/10">
       <div className="max-w-[1400px] mx-auto">
 
         {/* Header */}
@@ -98,7 +98,7 @@ export const Contact = () => {
             <div className="w-full h-px bg-[#262626]" />
 
             {/* Availability */}
-            <div className="border border-white/25 bg-[#0D0D0D]/50 p-5">
+            <div className="glass-panel rounded-2xl p-5">
               <div className="flex items-center gap-2 mb-2">
                 <span className="w-2 h-2 rounded-full bg-[#F2F2F2] animate-pulse" />
                 <span className="font-mono text-[9px] uppercase tracking-widest text-[#F2F2F2]">OPEN TO OPPORTUNITIES</span>
@@ -169,7 +169,7 @@ export const Contact = () => {
               <div className="flex items-center gap-4">
                 <button
                   type="submit"
-                  className="inline-flex items-center gap-2 px-8 py-4 bg-[#F2F2F2] text-[#0D0D0D] text-xs font-bold uppercase tracking-widest hover:bg-[#D4D4D4] transition-colors"
+                  className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white/90 text-[#050816] text-xs font-bold uppercase tracking-widest hover:bg-white shadow-[0_8px_28px_rgba(59,130,246,0.28)] transition-all"
                 >
                   SEND MESSAGE →
                 </button>

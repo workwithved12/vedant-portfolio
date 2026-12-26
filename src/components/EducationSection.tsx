@@ -32,7 +32,7 @@ export const EducationSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
-            className="border border-[#262626] p-8 hover:border-white/30 transition-colors group"
+            className="glass-panel rounded-2xl p-8 hover:border-white/30 transition-all group"
           >
             <div className="font-['Anton'] text-5xl text-white/20 group-hover:text-white/50 transition-colors leading-none mb-6">01</div>
             <div className="font-mono text-[9px] uppercase tracking-widest text-[#8E8E8E] mb-1">Completed</div>
@@ -54,7 +54,7 @@ export const EducationSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.1 }}
-            className="border border-white/25 bg-[#141414]/60 p-8 hover:border-white/50 transition-colors group"
+            className="glass-panel rounded-2xl p-8 border-cyan-400/30 hover:border-cyan-400/60 transition-all group"
           >
             <div className="flex items-start justify-between mb-6">
               <div className="font-['Anton'] text-5xl text-white/45 group-hover:text-[#F2F2F2] transition-colors leading-none">02</div>

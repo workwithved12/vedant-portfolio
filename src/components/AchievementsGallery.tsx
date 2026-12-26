@@ -49,22 +49,6 @@ const ACHIEVEMENT_CARDS: AchievementCard[] = [
         date: '2026',
         category: 'Hackathons & Competitions',
       },
-      {
-        url: '/achievements/sih-2026-event.jpg',
-        caption: 'SIH 2026 — Parul University Arena',
-        alt: 'Smart India Hackathon 2026 event at Parul University',
-        organization: 'Parul University',
-        date: '2026',
-        category: 'Hackathons & Competitions',
-      },
-      {
-        url: '/achievements/sih-2026-team.jpg',
-        caption: 'SIH 2026 — Team Sprint',
-        alt: 'Team collaborating on laptops during SIH 2026 internal round',
-        organization: 'Parul University',
-        date: '2026',
-        category: 'Hackathons & Competitions',
-      },
     ],
   },
   {
@@ -196,22 +180,6 @@ const ACHIEVEMENT_CARDS: AchievementCard[] = [
         url: '/achievements/mumbai-tech-week-team.jpg',
         caption: 'Mumbai Tech Week — Team Meetup',
         alt: 'Team photo at Mumbai Tech Week',
-        organization: 'Mumbai Tech Week',
-        date: '2025',
-        category: 'Tech Events & Summits',
-      },
-      {
-        url: '/achievements/mumbai-tech-week-2.jpg',
-        caption: 'Mumbai Tech Week — Venue & Stage',
-        alt: 'Mumbai Tech Week venue and stage backdrop',
-        organization: 'Mumbai Tech Week',
-        date: '2025',
-        category: 'Tech Events & Summits',
-      },
-      {
-        url: '/achievements/mumbai-tech-week-3.jpg',
-        caption: 'Mumbai Tech Week — Community Showcase',
-        alt: 'Mumbai Tech Week partner and community showcase',
         organization: 'Mumbai Tech Week',
         date: '2025',
         category: 'Tech Events & Summits',
@@ -351,7 +319,7 @@ export const AchievementsGallery = () => {
     <section
       ref={sectionRef}
       id="achievements"
-      className="py-24 md:py-32 px-6 sm:px-12 bg-[#141414]/80 border-t border-[#262626]"
+      className="py-24 md:py-32 px-6 sm:px-12 bg-transparent border-t border-white/10"
     >
       <div className="max-w-[1400px] mx-auto">
 
@@ -382,7 +350,7 @@ export const AchievementsGallery = () => {
           {ACHIEVEMENT_CARDS.map((card) => (
             <article
               key={card.num}
-              className="achievement-grid-card group flex flex-col border border-[#262626] bg-[#0D0D0D]/90 hover:border-white/40 transition-colors"
+              className="achievement-grid-card glass-panel group flex flex-col rounded-2xl overflow-hidden hover:border-cyan-400/40 transition-all duration-300"
             >
               {/* Card Top Meta */}
               <div className="flex items-center justify-between px-5 py-3.5 border-b border-[#262626]">
@@ -423,25 +391,25 @@ export const AchievementsGallery = () => {
                 </div>
               </button>
 
-              {/* Multi-image Thumbnail Strip (shows all images cleanly) */}
+              {/* Multi-image Thumbnail Strip (shows additional images without repeating primary) */}
               {card.gallery.length > 1 && (
                 <div
                   className={`grid gap-1 p-1.5 bg-[#0D0D0D] border-b border-[#262626] ${
-                    card.gallery.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
+                    card.gallery.length === 2 ? 'grid-cols-1' : 'grid-cols-2'
                   }`}
                 >
-                  {card.gallery.map((img, gi) => (
+                  {card.gallery.slice(1).map((img, gi) => (
                     <button
                       key={`${card.num}-${img.url}-${gi}`}
                       type="button"
-                      onClick={() => openGallery(card.gallery, gi)}
+                      onClick={() => openGallery(card.gallery, gi + 1)}
                       className="relative aspect-[16/10] overflow-hidden border border-[#262626] hover:border-[#F2F2F2] transition-colors group/thumb"
                       aria-label={`View ${img.caption}`}
                     >
                       <img
                         src={img.url}
                         alt={img.alt}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
+                        className="w-full h-full object-cover object-top transition-transform duration-500 group-hover/thumb:scale-105"
                         loading="lazy"
                       />
                     </button>

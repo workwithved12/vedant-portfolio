@@ -78,6 +78,21 @@
 .animate-eq-3 { animation: eq-bounce-3 0.9s ease-in-out infinite 0.4s; }
 .animate-eq-4 { animation: eq-bounce-4 1.2s ease-in-out infinite 0.1s; }
 
+.glass-panel {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.065), rgba(255, 255, 255, 0.02));
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
 /* ─── Slow spin (kept for compatibility) ────────────────────────────────── */
 @keyframes spin-slow {
   from { transform: rotate(0deg); }
@@ -139,11 +154,37 @@
   animation: bg-grid-fade 9s ease-in-out infinite;
 }
 
+@keyframes wave-flow {
+  0% { transform: translateX(0); }
+  50% { transform: translateX(-25%); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes particle-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(12px, -26px, 0);
+    opacity: 0.65;
+  }
+}
+
+.animate-wave-flow {
+  animation: wave-flow 22s ease-in-out infinite;
+}
+.animate-particle-float {
+  animation: particle-float 16s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-bg-fade-1,
   .animate-bg-fade-2,
   .animate-bg-fade-3,
-  .animate-bg-grid-fade {
+  .animate-bg-grid-fade,
+  .animate-wave-flow,
+  .animate-particle-float {
     animation: none;
   }
 }

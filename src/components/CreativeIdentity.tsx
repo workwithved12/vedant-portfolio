@@ -58,7 +58,7 @@ export const CreativeIdentity = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="space-y-0 divide-y divide-[#262626] border border-[#262626]"
+            className="glass-panel rounded-2xl space-y-0 divide-y divide-white/10 overflow-hidden"
           >
             {[
               { label: 'FASHION & LIFESTYLE', desc: 'An interest in personal style and how visual presentation connects to attention to detail — a quality that carries over into every technical project.' },

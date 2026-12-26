@@ -58,7 +58,7 @@ export const AboutBento = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <div className="border border-[#262626] divide-y divide-[#262626]">
+            <div className="glass-panel rounded-2xl divide-y divide-white/10 overflow-hidden">
               {[
                 { label: 'Full Name', value: 'Vedant Kisan Lokhande' },
                 { label: 'Education', value: 'BCA (Completed)' },

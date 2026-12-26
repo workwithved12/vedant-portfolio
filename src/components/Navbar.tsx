@@ -40,7 +40,9 @@ export const Navbar = ({ darkMode: _darkMode, setDarkMode: _setDarkMode }: Navba
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-[#0D0D0D]/90 backdrop-blur-xl border-b border-[#262626]' : 'bg-transparent'
+        scrolled
+          ? 'bg-[#050816]/65 backdrop-blur-2xl border-b border-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.35)]'
+          : 'bg-[#050816]/25 backdrop-blur-md border-b border-white/[0.06]'
       }`}
     >
       <div className="max-w-[1400px] mx-auto flex items-center justify-between gap-4 px-6 sm:px-10 h-16">
@@ -79,15 +81,15 @@ export const Navbar = ({ darkMode: _darkMode, setDarkMode: _setDarkMode }: Navba
                 rel={external ? 'noopener noreferrer' : undefined}
                 aria-label={name}
                 title={name}
-                className="w-8 h-8 flex items-center justify-center border border-[#262626] bg-white/[0.02] text-[#9A9A9A] hover:border-[#F2F2F2] hover:bg-[#F2F2F2] hover:text-[#0D0D0D] transition-all duration-200"
+                className="w-8 h-8 rounded-full flex items-center justify-center border border-white/15 bg-white/[0.05] text-[#CBD5E1] hover:border-cyan-400/60 hover:bg-white/15 hover:text-white transition-all duration-200"
               >
                 <Icon size={14} />
               </a>
             ))}
           </div>
 
-          <div className="hidden xl:flex items-center gap-2 border border-white/25 bg-white/[0.03] px-3 py-1.5 rounded-sm">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F2F2F2] animate-pulse" />
+          <div className="hidden xl:flex items-center gap-2 border border-white/15 bg-white/[0.06] backdrop-blur-md px-3.5 py-1.5 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse" />
             <span className="text-[9px] font-bold uppercase tracking-widest text-[#F2F2F2]">Open to Opportunities</span>
           </div>
         </div>

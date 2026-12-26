@@ -62,13 +62,13 @@ export const Hero = () => {
           <div className="flex flex-wrap gap-3">
             <a
               href="#work"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-[#F2F2F2] text-[#0D0D0D] text-xs font-bold uppercase tracking-widest hover:bg-[#D4D4D4] transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/90 text-[#050816] text-xs font-bold uppercase tracking-widest hover:bg-white shadow-[0_8px_28px_rgba(59,130,246,0.28)] transition-all"
             >
               EXPLORE MY WORK <ArrowUpRight size={14} />
             </a>
             <a
               href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-[#2A2A2A] text-[#F2F2F2] text-xs font-bold uppercase tracking-widest hover:border-[#F2F2F2] hover:text-white transition-colors"
+              className="glass-pill inline-flex items-center gap-2 px-6 py-3 rounded-full text-[#F2F2F2] text-xs font-bold uppercase tracking-widest hover:border-cyan-400/50 hover:bg-white/10 transition-all"
             >
               LET'S CONNECT
             </a>
@@ -87,19 +87,17 @@ export const Hero = () => {
 
           {/* Portrait */}
           <div
-            className="relative overflow-hidden border border-[#262626]"
+            className="glass-panel relative overflow-hidden rounded-3xl p-1.5"
             style={{ width: 'clamp(240px, 28vw, 360px)', aspectRatio: '3/4' }}
           >
             <img
               src="/vedant-lokhande-og.jpg"
               alt="Vedant Lokhande mirror selfie"
-              className="w-full h-full object-cover object-[42%_top]"
+              className="w-full h-full rounded-[20px] object-cover object-[42%_top]"
               loading="eager"
             />
-            {/* Bottom fade into page bg */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0D0D0D] via-[#0D0D0D]/15 to-transparent" />
-            {/* Matte white left accent */}
-            <div className="absolute left-0 top-0 bottom-0 w-0.5 bg-[#F2F2F2]" />
+            {/* Bottom fade */}
+            <div className="absolute inset-1.5 rounded-[20px] bg-gradient-to-t from-[#050816]/85 via-transparent to-transparent pointer-events-none" />
           </div>
         </motion.div>
 
